@@ -1,0 +1,76 @@
+# AI_WORK_GUIDE.md — Force Raid Direction
+
+> 작업 시작 전 [RimWorldModBase README.MD](https://github.com/RimWorldLilly/RimWorldModBase/blob/master/README.MD)를 처음부터 끝까지 읽고 공통 규칙을 적용한다.
+
+## 1. 프로젝트 개요
+
+- 모드 이름: Force Raid Direction
+- PackageId: `TSA.ForceRaidDirection`
+- 저장소: https://github.com/RimWorldLilly/Force-Raid-Direction
+- 지원 게임 버전: RimWorld 1.7
+- 진입 클래스: `TSA.ForceRaidDirection.Mod_ForceRaidDirection`
+- Harmony ID: `TSA.ForceRaidDirection`
+- 필수 의존성: Harmony (`brrainz.harmony`)
+- 선택적 호환 처리: World Domination 등의 특수 맵은 리플렉션 기반 감지로 조향을 건너뛴다.
+
+## 2. 핵심 파일
+
+| 경로 | 역할 |
+|---|---|
+| `Source/ModEntry.cs` | 모드 진입, Harmony 패치 등록, 전역 설정 UI |
+| `Source/ForceRaidDirectionSettings.cs` | 전역 방향 가중치와 세이브별 팩션 규칙 저장 |
+| `Source/AdvancedRulesWindow.cs` | 팩션별 방향 규칙 편집 창 |
+| `Source/Patch_RaidEnemy.cs` | 적대 습격 생성/도착 처리 패치 |
+| `Source/SpawnEdgeUtility.cs` | 맵 가장자리·코너의 스폰 위치 계산 |
+| `Source/SpawnBandUtility.cs` | 가장자리 스폰 밴드의 유효 영역과 후보 위치 계산 |
+| `Source/WorldDirectionResolver.cs` | 월드의 인접 정착지 방향을 이용한 방향 가중치 계산 |
+| `Source/CornerWeaver.cs` | 4방향 가중치를 8방향(코너 포함)으로 분배 |
+| `Source/Types.cs` | 방향 열거형과 런타임 가중치 자료형 |
+| `Source/SpaceMapGuard.cs` | 우주·소행성 등 특수 맵에서 강제 조향을 피하는 판정 |
+| `Source/CaravanClashGuard.cs` | World Domination 카라반 충돌 맵의 외부 조향 제외 판정 |
+| `Source/ForceRaidDirection.csproj` | .NET 10 프로젝트 및 RimWorld/Harmony 참조 |
+| `Build.bat` | 저장소 루트에서 실행하는 Release 빌드 스크립트 |
+| `tools/Publish-SteamWorkshop.ps1` | Workshop 업로드용 파일 스테이징 및 선택적 SteamCMD 업로드 |
+
+## 3. 현재 제공 기능
+
+- 습격의 진입 방향을 좌·우·상·하 및 네 모서리의 8방향 가중치로 설정한다.
+- 기본 방향 가중치를 지정하고, 각 방향의 실제 정규화 비율을 UI에 표시한다.
+- 가장자리 중앙 구간과 모서리 구간의 분배 비율을 조정한다.
+- 선택된 가장자리/모서리 안쪽의 스폰 밴드 폭을 설정한다.
+- 중앙 드롭 포드를 가장자리/모서리 방향 드롭으로 전환하는 옵션을 제공한다.
+- 여러 방향에서 진입하는 습격을 단일 방향으로 제한하는 옵션을 제공한다.
+- '대기 후 공격' 습격 전략을 즉시 공격으로 전환하는 옵션을 제공한다.
+- 맨헌터 무리에도 방향 제어를 적용할 수 있다.
+- 세이브별 팩션 규칙 창에서 팩션마다 별도의 방향 가중치와 활성화 여부를 설정한다.
+- 디버그 로그 옵션으로 도착 방식, 유효 스폰 밴드, 가중치 및 선택된 스폰 위치를 기록한다.
+- 우주형 맵과 특정 카라반 충돌 맵에서는 일반적인 가장자리 조향을 건너뛰도록 방어 코드를 둔다.
+
+## 4. 구현 및 호환성 주의사항
+
+- 방향은 맵 기준이다. `Left=West`, `Right=East`, `Top=North`, `Bottom=South`이며 대각선 네 방향도 별도 가중치를 가진다.
+- 팩션 규칙은 `Faction.GetUniqueLoadID()`를 키로 저장되는 세이브 데이터다. 저장 키나 Scribe 구조를 변경할 때 기존 세이브 호환성을 검토한다.
+- 전역 설정은 `ModSettings`에 저장된다. 기존 필드명과 기본값을 변경하면 기존 사용자 설정에 영향을 줄 수 있다.
+- Harmony 패치는 `PatchAll()`로 등록된다. 패치 대상 메서드와 시그니처는 RimWorld 1.7 기준으로 확인한다.
+- 특수 맵 제외 판정은 선택적 모드에 대한 컴파일 참조를 추가하지 않도록 리플렉션/Def 이름 기반으로 유지한다.
+- 현재 코드의 세부 패치 조건 및 예외 처리는 실제 `Patch_RaidEnemy.cs`와 유틸리티 구현을 기준으로 확인한다. 문서만으로 게임 동작을 단정하지 않는다.
+- Combat Extended에 대한 직접 컴파일 참조는 두지 않는다. 해당 모드 전용 타입을 새로 사용하게 되면 필수 의존성으로 만들기 전에 리플렉션 등 선택적 호환 방식을 검토한다.
+
+## 5. 빌드 및 테스트
+
+- RimWorld 1.7, .NET SDK 10 기준으로 빌드한다.
+- 프로젝트는 `Source/ForceRaidDirection.csproj`, 출력 DLL은 `Assemblies/ForceRaidDirection.dll`이다.
+- 게임 DLL은 RimWorld 설치 루트의 `Assembly-CSharp.dll` 및 `UnityStubs.dll`을 참조한다.
+- Harmony는 Workshop의 Harmony 3.0 / 1.7 어셈블리(`0Harmony.dll`)를 참조한다.
+- 경로는 프로젝트 디렉터리 기준 상대경로로 계산한다. 드라이브 문자나 개인 PC 경로를 하드코딩하지 않는다.
+- `Build.bat`은 저장소 루트에서 실행한다.
+- 빌드 후 실제 게임에서 일반 습격, 드롭 포드 습격, 다방향 도착, 맨헌터 무리, 팩션별 규칙, 특수 맵 제외 및 기존 세이브 로드를 확인한다.
+- 실제 빌드/게임 테스트를 수행하지 않았다면 성공했다고 보고하지 않는다.
+
+## 6. 변경 관리
+
+- 기능을 추가하거나 제거하면 README, About 설명 및 이 문서를 실제 구현에 맞게 함께 갱신한다.
+- 모든 커밋에서 `CHANGELOG.txt`를 갱신한다.
+- 버전 및 누적 커밋 수 규칙은 베이스 README.MD를 따른다.
+- Workshop 업로드 스크립트는 `About`와 `Assemblies`만 스테이징한다. 개발 문서와 소스는 업로드 대상이 아니다.
+- `tools/Publish-SteamWorkshop.ps1`의 업로드 동작은 사용자가 명시적으로 요청한 경우에만 실행한다.
