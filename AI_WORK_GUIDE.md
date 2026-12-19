@@ -51,7 +51,8 @@
 - 방향은 맵 기준이다. `Left=West`, `Right=East`, `Top=North`, `Bottom=South`이며 대각선 네 방향도 별도 가중치를 가진다.
 - 팩션 규칙은 `Faction.GetUniqueLoadID()`를 키로 저장되는 세이브 데이터다. 저장 키나 Scribe 구조를 변경할 때 기존 세이브 호환성을 검토한다.
 - 전역 설정은 `ModSettings`에 저장된다. 기존 필드명과 기본값을 변경하면 기존 사용자 설정에 영향을 줄 수 있다.
-- Harmony 패치는 `PatchAll()`로 등록된다. 패치 대상 메서드와 시그니처는 RimWorld 1.7 기준으로 확인한다.
+- Harmony 패치는 `PatchAll(typeof(Mod_ForceRaidDirection).Assembly)`로 모드 어셈블리를 명시해 등록한다. 패치 대상 메서드와 시그니처는 RimWorld 1.7 기준으로 확인한다.
+- `null`을 정상적인 선택값으로 사용하는 매개변수·필드는 nullable 형식(`Type?`)으로 선언한다. 리플렉션 결과를 값 형식으로 변환할 때는 null 여부를 먼저 확인한다.
 - 특수 맵 제외 판정은 선택적 모드에 대한 컴파일 참조를 추가하지 않도록 리플렉션/Def 이름 기반으로 유지한다.
 - 현재 코드의 세부 패치 조건 및 예외 처리는 실제 `Patch_RaidEnemy.cs`와 유틸리티 구현을 기준으로 확인한다. 문서만으로 게임 동작을 단정하지 않는다.
 - Combat Extended에 대한 직접 컴파일 참조는 두지 않는다. 해당 모드 전용 타입을 새로 사용하게 되면 필수 의존성으로 만들기 전에 리플렉션 등 선택적 호환 방식을 검토한다.

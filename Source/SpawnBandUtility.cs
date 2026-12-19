@@ -182,7 +182,7 @@ namespace TSA.ForceRaidDirection
         public static EdgeDir ChooseDirByWeights(
             int left, int right, int top, int bottom,
             int leftTop, int rightTop, int leftBottom, int rightBottom,
-            System.Random rng = null)
+            System.Random? rng = null)
         {
             int[] w = { left, right, top, bottom, leftTop, rightTop, leftBottom, rightBottom };
             int total = w.Sum();

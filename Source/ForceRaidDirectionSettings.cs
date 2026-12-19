@@ -95,7 +95,7 @@ namespace TSA.ForceRaidDirection
         /// <summary>
         /// Returns effective weights for a faction (if a rule exists and is enabled), otherwise global defaults.
         /// </summary>
-        public void GetWeightsFor(Faction faction,
+        public void GetWeightsFor(Faction? faction,
             out int left, out int right, out int top, out int bottom,
             out int leftTop, out int rightTop, out int leftBottom, out int rightBottom)
         {

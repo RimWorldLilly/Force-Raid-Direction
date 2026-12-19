@@ -13,7 +13,7 @@ namespace TSA.ForceRaidDirection
         public Mod_ForceRaidDirection(ModContentPack content) : base(content)
         {
             Settings = GetSettings<ForceRaidDirectionSettings>();
-            new Harmony("TSA.ForceRaidDirection").PatchAll();
+            new Harmony("TSA.ForceRaidDirection").PatchAll(typeof(Mod_ForceRaidDirection).Assembly);
         }
 
         public override string SettingsCategory() => "Force Raid Direction";
@@ -182,7 +182,7 @@ namespace TSA.ForceRaidDirection
             if (iVal != value) value = iVal;
         }
 
-        private static void DrawCheckbox(Listing_Standard ls, string label, ref bool value, string tooltip = null)
+        private static void DrawCheckbox(Listing_Standard ls, string label, ref bool value, string? tooltip = null)
         {
             ls.Gap(2f);
             Rect r = ls.GetRect(24f);

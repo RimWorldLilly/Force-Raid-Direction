@@ -21,7 +21,7 @@ namespace TSA.ForceRaidDirection
                 if (comp.GetType().Name != WdComponentTypeName) continue;
 
                 var pi = comp.GetType().GetProperty(SkipPropertyName);
-                if (pi?.PropertyType == typeof(bool) && (bool)pi.GetValue(comp))
+                if (pi?.PropertyType == typeof(bool) && pi.GetValue(comp) is bool shouldSkip && shouldSkip)
                     return true;
             }
 

@@ -70,7 +70,7 @@ namespace TSA.ForceRaidDirection
         public static EdgeDir ChooseDirByWeights(
             int left, int right, int top, int bottom,
             int leftTop, int rightTop, int leftBottom, int rightBottom,
-            System.Random rng = null)
+            System.Random? rng = null)
             => SpawnBandUtility.ChooseDirByWeights(left, right, top, bottom, leftTop, rightTop, leftBottom, rightBottom, rng);
 
         public static EdgeDir TryPickWeightedDir(Map map,

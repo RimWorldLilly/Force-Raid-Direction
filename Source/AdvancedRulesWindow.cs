@@ -10,7 +10,7 @@ namespace TSA.ForceRaidDirection
     {
         private readonly ForceRaidDirectionSettings _settings;
         private Vector2 _scroll;
-        private List<Faction> _factions;
+        private List<Faction> _factions = new();
 
         public override Vector2 InitialSize => new Vector2(900f, 720f);
 
@@ -245,7 +245,7 @@ namespace TSA.ForceRaidDirection
             return rule;
         }
 
-        private void TryApplyFromVillage8(Faction faction, FactionEdgeRule rule, Map mapOverride = null)
+        private void TryApplyFromVillage8(Faction faction, FactionEdgeRule rule, Map? mapOverride = null)
         {
             var map = mapOverride ?? Find.CurrentMap ?? Find.Maps.FirstOrDefault(m => m.IsPlayerHome);
             if (map == null)

@@ -32,7 +32,7 @@ namespace TSA.ForceRaidDirection
             }
         }
 
-        private static string N(Def def) => def?.defName ?? "(null)";
+        private static string N(Def? def) => def?.defName ?? "(null)";
 
         private static void PreprocessArrivalMode(Map map, IncidentParms parms, ForceRaidDirectionSettings s)
         {
@@ -201,7 +201,7 @@ namespace TSA.ForceRaidDirection
     public static class Patch_IncidentWorker_TryExecute_Manhunter
     {
         [ThreadStatic] private static bool _inManhunter;
-        [ThreadStatic] private static Map _ctxMap;
+        [ThreadStatic] private static Map? _ctxMap;
         [ThreadStatic] private static float _ctxPoints;
 
         static MethodBase TargetMethod()
@@ -326,7 +326,7 @@ namespace TSA.ForceRaidDirection
     // ----------------------------------------------
     internal static class ManhunterEntryForcer
     {
-        [ThreadStatic] private static Map _mapCtx;
+        [ThreadStatic] private static Map? _mapCtx;
         public static void Begin(Map map) => _mapCtx = map;
         public static void End() => _mapCtx = null;
 

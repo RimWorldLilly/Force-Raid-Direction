@@ -48,7 +48,7 @@ namespace TSA.ForceRaidDirection
             var grid = Find.WorldGrid;
 
             // Nearest settlement (tile distance)
-            Settlement nearest = null;
+            Settlement? nearest = null;
             float bestDist = float.MaxValue;
             foreach (var s in settlements)
             {
