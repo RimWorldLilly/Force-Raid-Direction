@@ -1,6 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
-  <name>Force Raid Direction</name>
+  <name>Force Raid Direction by lilly</name>
   <author>TSA</author>
   <url>https://github.com/RimWorldLilly/Force-Raid-Direction</url>
   <supportedVersions>
@@ -18,8 +18,15 @@
   <loadAfter>
     <li>brrainz.harmony</li>
   </loadAfter>
-  <description>습격의 진입 방향을 8방향(상·하·좌·우 및 네 모서리) 가중치로 제어합니다. 전역 기본 방향과 가장자리 스폰 폭을 설정하고, 중앙 드롭 포드 및 다방향 습격의 방향 전환, 공격 전략 전환, 맨헌터 무리 적용 여부를 조정할 수 있습니다. 게임 내 고급 규칙 창에서 팩션별 방향 규칙도 별도로 설정할 수 있습니다.
+  <description>AI로 되게만 만든거.
+테스트 못해봄.
+다른모드때문인지 제대로 확인 불가.
 
-Source code: https://github.com/RimWorldLilly/Force-Raid-Direction</description>
-  <modVersion IgnoreIfNoMatchingField="True">1.0.11</modVersion>
+습격의 진입 방향을 8방향(상·하·좌·우 및 네 모서리) 가중치로 제어합니다. 전역 기본 방향과 가장자리 스폰 폭을 설정하고, 중앙 드롭 포드 및 다방향 습격의 방향 전환, 공격 전략 전환, 맨헌터 무리 적용 여부를 조정할 수 있습니다. 게임 내 고급 규칙 창에서 팩션별 방향 규칙도 별도로 설정할 수 있습니다.
+
+
+Source code: https://github.com/RimWorldLilly/Force-Raid-Direction
+
+from  https://steamcommunity.com/sharedfiles/filedetails/?id=3553736134</description>
+  <modVersion IgnoreIfNoMatchingField="True">1.0.10</modVersion>
 </ModMetaData>
