@@ -15,6 +15,35 @@ namespace TSA.ForceRaidDirection
     [HarmonyPatch(typeof(IncidentWorker_RaidEnemy), "TryExecuteWorker")]
     public static class Patch_RaidEnemy_TryExecuteWorker
     {
+        // The arrival worker may recalculate spawnCenter after this Prefix runs.
+        // Keep the selected center in thread-local context until the raid worker finishes.
+        [ThreadStatic] private static Map? _forcedMap;
+        [ThreadStatic] private static IntVec3 _forcedSpawnCenter;
+        [ThreadStatic] private static Rot4 _forcedSpawnRotation;
+        [ThreadStatic] private static bool _hasForcedSpawnCenter;
+
+        private static void ClearForcedSpawnContext()
+        {
+            _forcedMap = null;
+            _forcedSpawnCenter = IntVec3.Invalid;
+            _forcedSpawnRotation = Rot4.Invalid;
+            _hasForcedSpawnCenter = false;
+        }
+
+        internal static bool TryGetForcedSpawnContext(Map map, out IntVec3 center, out Rot4 rotation)
+        {
+            if (_hasForcedSpawnCenter && _forcedMap == map && _forcedSpawnCenter.IsValid)
+            {
+                center = _forcedSpawnCenter;
+                rotation = _forcedSpawnRotation;
+                return true;
+            }
+
+            center = IntVec3.Invalid;
+            rotation = Rot4.Invalid;
+            return false;
+        }
+
         private static void EnsureFactionResolved(IncidentWorker_RaidEnemy instance, IncidentParms parms)
         {
             if (parms.faction != null) return;
@@ -86,6 +115,10 @@ namespace TSA.ForceRaidDirection
                 var edgeDist = DefDatabase<PawnsArrivalModeDef>.GetNamedSilentFail("EdgeWalkInDistributed");
                 if (edgeDist != null && parms.raidArrivalMode == edgeDist)
                     parms.raidArrivalMode = PawnsArrivalModeDefOf.EdgeWalkIn;
+
+                var edgeDistGroups = DefDatabase<PawnsArrivalModeDef>.GetNamedSilentFail("EdgeWalkInDistributedGroups");
+                if (edgeDistGroups != null && parms.raidArrivalMode == edgeDistGroups)
+                    parms.raidArrivalMode = PawnsArrivalModeDefOf.EdgeWalkIn;
             }
 
             // Fallback if arrival is still unset
@@ -140,6 +173,8 @@ namespace TSA.ForceRaidDirection
 
         static void Prefix(IncidentWorker_RaidEnemy __instance, IncidentParms parms)
         {
+            ClearForcedSpawnContext();
+
             var s = Mod_ForceRaidDirection.Settings;
             if (s == null) return;
 
@@ -171,6 +206,10 @@ namespace TSA.ForceRaidDirection
             {
                 parms.spawnCenter = center;
                 parms.spawnRotation = rot;
+                _forcedMap = map;
+                _forcedSpawnCenter = center;
+                _forcedSpawnRotation = rot;
+                _hasForcedSpawnCenter = true;
 
                 if (s.DebugLogging)
                 {
@@ -191,6 +230,50 @@ namespace TSA.ForceRaidDirection
                     $"Dir chosen: {chosen}; no valid cell found (arrivalMode will handle). " +
                     $"weights L={wl} R={wr} T={wt} B={wb} LT={wlt} RT={wrt} LB={wlb} RB={wrb} band={s.EdgeBandWidth}; faction={facName}");
             }
+        }
+
+        static void Postfix()
+        {
+            ClearForcedSpawnContext();
+        }
+
+        static Exception? Finalizer(Exception? __exception)
+        {
+            ClearForcedSpawnContext();
+            return __exception;
+        }
+    }
+
+    // After vanilla resolves the arrival mode's spawn center, re-apply our
+    // selected point. EdgeWalkIn can overwrite it when attackTargets exist;
+    // EdgeDrop can reset the rotation to random even when spawnCenter is set.
+    [HarmonyPatch]
+    public static class Patch_ForceRaidArrivalWorkerSpawnCenter
+    {
+        static IEnumerable<MethodBase> TargetMethods()
+        {
+            var walkIn = AccessTools.Method(typeof(PawnsArrivalModeWorker_EdgeWalkIn), "TryResolveRaidSpawnCenter");
+            if (walkIn != null)
+                yield return walkIn;
+
+            var edgeDrop = AccessTools.Method(typeof(PawnsArrivalModeWorker_EdgeDrop), "TryResolveRaidSpawnCenter");
+            if (edgeDrop != null)
+                yield return edgeDrop;
+        }
+
+        static void Postfix(IncidentParms parms, ref bool __result)
+        {
+            if (!__result || parms?.target is not Map map)
+                return;
+
+            if (!Patch_RaidEnemy_TryExecuteWorker.TryGetForcedSpawnContext(map, out var center, out var rotation))
+                return;
+
+            parms.spawnCenter = center;
+            parms.spawnRotation = rotation;
+
+            if (Mod_ForceRaidDirection.Settings?.DebugLogging == true)
+                SpawnEdgeUtility.LogDebug($"[Raid arrival] Re-applied forced spawn center after vanilla resolution: {center}, rotation={rotation.AsInt}.");
         }
     }
 

@@ -308,6 +308,7 @@ flowchart TD
 - `EdgeWalkInGroups` → `EdgeWalkIn`
 - Def가 존재할 때 `EdgeDropGroups` → `EdgeDrop`
 - Def가 존재할 때 `EdgeWalkInDistributed` → `EdgeWalkIn`
+- Def가 존재할 때 `EdgeWalkInDistributedGroups` → `EdgeWalkIn`
 
 마지막으로 도착 방식이 null로 남아 있으면 `EdgeWalkIn`을 지정한다. 이 로직 뒤에 방향과 스폰 중심을 계산한다.
 
@@ -319,9 +320,12 @@ flowchart TD
 4. `TryPickBandCell`로 해당 밴드 안의 실제 스폰 셀을 찾는다.
 5. 성공하면 해당 셀을 중심으로 지정하고 방향에 맞는 회전을 지정한다.
 6. 실패하면 `CellFinder.RandomEdgeCell(map)`로 임의 가장자리 셀을 얻고, 그 셀에서 맵 중앙을 향하는 회전을 계산한다.
-7. 중심 셀이 유효하면 `parms.spawnCenter`와 `parms.spawnRotation`에 기록한다.
+7. 중심 셀이 유효하면 `parms.spawnCenter`와 `parms.spawnRotation`에 기록하고, 선택된 맵·중심·회전을 현재 스레드의 임시 컨텍스트에도 보관한다.
+8. RimWorld 1.7의 `PawnsArrivalModeWorker_EdgeWalkIn.TryResolveRaidSpawnCenter`는 공격 목표(`attackTargets`)가 있으면 이미 유효한 `spawnCenter`가 있어도 목표를 피하는 가장자리 셀을 다시 계산할 수 있다. `PawnsArrivalModeWorker_EdgeDrop.TryResolveRaidSpawnCenter`도 회전을 무작위로 초기화한다.
+9. 모드는 두 도착 worker의 원래 메서드가 끝난 직후 Harmony Postfix를 실행해, 같은 맵에 대한 이번 습격 컨텍스트가 있으면 선택한 스폰 중심과 회전을 다시 적용한다.
+10. 습격 worker가 끝나거나 예외가 발생하면 임시 컨텍스트를 정리한다.
 
-따라서 이 모드는 일반 습격의 모든 폰을 직접 생성하거나 각 폰의 셀을 배치하지 않는다. 습격 파라미터의 스폰 중심·회전을 조정하고, 바닐라 도착 worker가 이후 배치를 계속 수행하도록 한다.
+따라서 이 모드는 일반 습격의 모든 폰을 직접 생성하거나 각 폰의 셀을 배치하지 않는다. 습격 파라미터의 스폰 중심·회전을 조정하고, 바닐라 도착 worker의 최종 위치 해석이 끝난 뒤에도 선택한 방향이 유지되도록 보정한다.
 
 ## 7. 맨헌터 무리 처리
 
@@ -476,7 +480,7 @@ transpiler는 발견한 worker의 IL 명령을 순회하며, `OpCodes.Call`이�
 7. **우주형 맵 판정은 RimWorld 1.7의 `map.Tile.LayerDef.isSpace`를 사용한다.** 유효하지 않은 타일이나 바이옴/Parent Def 이름만으로 일반 맵을 제외하지 않는다.
 8. **분할 밴드는 기본 비활성이다.** 슬라이더와 플래그가 현재 UI에서 완전히 연결되어 있지 않다.
 9. **팩션 규칙은 ModSettings에 저장된다.** 현재 코드는 이를 월드 세이브 전용 컴포넌트에 보관하지 않는다.
-10. **다른 모드와의 패치 충돌 가능성이 있다.** 습격 Prefix가 실행된 뒤 다른 Prefix가 같은 `IncidentParms` 값을 다시 덮거나, 이후 도착 방식 worker가 별도 위치를 선택할 수 있다.
+10. **다른 모드와의 패치 충돌 가능성이 있다.** 습격 Prefix가 실행된 뒤 다른 Prefix가 같은 `IncidentParms` 값을 다시 덮거나, 이후 도착 방식 worker가 별도 위치를 선택할 수 있다. `EdgeWalkIn`과 `EdgeDrop`은 바닐라 위치 해석 직후 다시 적용하는 Postfix로 보정하지만, 다른 도착 worker나 다른 모드가 그 이후 폰 생성 위치를 별도로 바꾸는 경우까지 보장하지는 않는다.
 
 ## 12. 소스 파일 안내
 

@@ -22,7 +22,7 @@
 | `Source/ModEntry.cs` | 모드 진입, Harmony 패치 등록, 전역 설정 UI |
 | `Source/ForceRaidDirectionSettings.cs` | 전역 방향 가중치와 ModSettings 기반 팩션 규칙 저장 |
 | `Source/AdvancedRulesWindow.cs` | 팩션별 방향 규칙 편집 창 |
-| `Source/Patch_RaidEnemy.cs` | 적대 습격 생성/도착 처리 패치 |
+| `Source/Patch_RaidEnemy.cs` | 적대 습격 생성/도착 처리, 최종 스폰 중심 재적용 Postfix, 맨헌터 진입 검색 transpiler |
 | `Source/SpawnEdgeUtility.cs` | 맵 가장자리·코너의 스폰 위치 계산 |
 | `Source/SpawnBandUtility.cs` | 가장자리 스폰 밴드의 유효 영역과 후보 위치 계산 |
 | `Source/WorldDirectionResolver.cs` | 월드의 인접 정착지 방향을 이용한 방향 가중치 계산 |
@@ -55,6 +55,8 @@
 - 팩션 규칙은 `Faction.GetUniqueLoadID()`를 키로 `ForceRaidDirectionSettings : ModSettings`의 사전에 저장된다. `WorldComponent` 기반 개별 월드 세이브 저장이 아니므로 저장 범위를 설명하거나 변경할 때 이 차이를 유지한다.
 - 전역 설정은 `ModSettings`에 저장된다. 기존 필드명과 기본값을 변경하면 기존 사용자 설정에 영향을 줄 수 있다.
 - Harmony 패치는 `PatchAll(typeof(Mod_ForceRaidDirection).Assembly)`로 모드 어셈블리를 명시해 등록한다. 패치 대상 메서드와 시그니처는 RimWorld 1.7 기준으로 확인한다.
+- 일반 습격의 선택 스폰 중심은 `Patch_RaidEnemy_TryExecuteWorker`의 스레드별 임시 컨텍스트에 실행 중에만 저장된다. `PawnsArrivalModeWorker_EdgeWalkIn`과 `PawnsArrivalModeWorker_EdgeDrop`의 `TryResolveRaidSpawnCenter` 완료 후 Postfix가 이를 다시 적용한다. Prefix/Postfix/Finalizer의 컨텍스트 설정·정리 순서를 끊지 않는다.
+- `CoerceMultiSideToSingleEdge`는 `EdgeWalkInDistributedGroups`도 `EdgeWalkIn`으로 변환한다(해당 Def가 존재할 때).
 - `null`을 정상적인 선택값으로 사용하는 매개변수·필드는 nullable 형식(`Type?`)으로 선언한다. 리플렉션 결과를 값 형식으로 변환할 때는 null 여부를 먼저 확인한다.
 - 우주 맵 제외 판정은 RimWorld 1.7의 `map.Tile.Valid && map.Tile.LayerDef.isSpace`만 사용한다. 타일 무효 또는 바이옴/Parent Def 이름의 단순 부분 문자열을 근거로 일반 맵을 제외하지 않는다.
 - World Domination 카라반 충돌 맵 제외는 `CaravanClashGuard`의 타입/속성 리플렉션 판정으로 별도 유지한다.

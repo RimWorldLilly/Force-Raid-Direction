@@ -1,3 +1,10 @@
+v1.0.15
+- [수정] RimWorld 1.7 EdgeWalkIn이 공격 목표를 기준으로 기존 spawnCenter를 덮어쓰는 경우 선택한 스폰 중심·회전을 도착 worker 실행 후 다시 적용
+- [수정] EdgeDrop이 회전을 무작위로 초기화하는 경우도 모드가 선택한 회전을 복원
+- [수정] 단일 방향 전환 옵션에 EdgeWalkInDistributedGroups 도착 방식을 추가
+- [문서] README.md와 AI_WORK_GUIDE.md에 1.7 도착 worker의 후처리 및 임시 컨텍스트 처리 설명
+- [버전] 누적 커밋 수 15에 맞춰 PATCH 버전 갱신
+
 v1.0.14
 - [수정] 우주 맵 판정을 Def 이름/음수 타일 휴리스틱에서 RimWorld 1.7 `map.Tile.LayerDef.isSpace` 기준으로 변경해 일반 맵 오탐 방지
 - [문서] README.md 및 AI_WORK_GUIDE.md의 우주 맵 판정 설명을 실제 레이어 기준으로 갱신
