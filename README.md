@@ -434,17 +434,16 @@ transpiler는 발견한 worker의 IL 명령을 순회하며, `OpCodes.Call`이�
 
 ### 9.1 우주형 맵 판정
 
-`SpaceMapGuard.IsSpaceLike`는 특정 모드 어셈블리에 의존하지 않고 맵의 Def 이름과 타일 값을 이용해 휴리스틱하게 판단한다.
+`SpaceMapGuard.IsSpaceLike`는 RimWorld 1.7의 실제 행성 레이어 분류를 확인한다.
 
-다음 중 하나에 해당하면 우주형 맵으로 취급한다.
+- 맵 객체가 null이면 false.
+- `map.Tile.Valid`가 false이면 false. 타일이 유효하지 않다는 이유만으로 우주 맵으로 간주하지 않는다.
+- 타일이 유효한 경우에만 `map.Tile.LayerDef.isSpace`를 반환한다.
+- 바이옴 Def 이름이나 Parent Def 이름에 `space`, `ship`, `grav`, `asteroid` 같은 문자열이 들어 있는지는 검사하지 않는다.
 
-- 바이옴 Def 이름에 `space`, `asteroid`, `vacuum` 문자열이 포함됨(대소문자 무시)
-- 맵 Parent의 Def 이름에 `Space`, `Asteroid`, `Odyssey`, `Ship`, `Grav` 문자열이 포함됨(대소문자 무시)
-- `map.Tile < 0`
+이전 구현은 바이옴·Parent Def 이름의 부분 문자열과 음수 타일 번호만으로 우주형 맵을 추측했다. 일반 맵의 모드 전용 바이옴/월드오브젝트 이름이 우연히 해당 문자열을 포함하거나, 일반 맵에 유효 타일이 없으면 습격 Prefix 전체를 건너뛰는 오탐이 발생할 수 있었다. 이 오탐 경로를 제거하고 게임이 정의한 레이어의 `isSpace` 값만 사용한다.
 
-일반 습격은 이 판정에 걸리면 Prefix 전체에서 빠져나오므로 도착 방식과 스폰 중심을 변경하지 않는다. 맨헌터 컨텍스트와 대체 셀 검색도 우주형 맵이면 비활성화된다.
-
-문자열 포함 여부를 이용하는 휴리스틱이므로, 다른 모드가 관련 단어가 포함된 Def 이름을 사용하거나 반대로 특수 맵에 이런 표식을 사용하지 않으면 오탐·미탐이 발생할 수 있다.
+일반 습격은 실제 우주 레이어에서만 도착 방식과 스폰 중심 변경을 건너뛴다. 맨헌터 컨텍스트 등록 및 대체 셀 검색도 실제 우주 레이어에서만 비활성화된다.
 
 ### 9.2 World Domination 카라반 충돌 맵
 
@@ -474,7 +473,7 @@ transpiler는 발견한 worker의 IL 명령을 순회하며, `OpCodes.Call`이�
 4. **맨헌터는 전역 가중치를 사용한다.** 일반 습격의 팩션별 활성 규칙을 적용하지 않는다.
 5. **일반 습격과 맨헌터의 제약 방식은 다르다.** 일반 습격은 spawnCenter/rotation을 지정하고, 맨헌터는 셀 검색 predicate를 바꾼다.
 6. **Transpiler 적용 범위는 제한적이다.** 지정한 두 worker 타입과 정확히 일치하는 두 메서드 오버로드의 `call` 명령만 교체한다. 다른 모드가 다른 worker나 다른 시그니처를 사용하면 적용되지 않을 수 있다.
-7. **우주형 맵 판정은 이름 기반 휴리스틱이다.** 모든 우주·함선 맵을 완벽히 식별하는 API 검증 방식은 아니다.
+7. **우주형 맵 판정은 RimWorld 1.7의 `map.Tile.LayerDef.isSpace`를 사용한다.** 유효하지 않은 타일이나 바이옴/Parent Def 이름만으로 일반 맵을 제외하지 않는다.
 8. **분할 밴드는 기본 비활성이다.** 슬라이더와 플래그가 현재 UI에서 완전히 연결되어 있지 않다.
 9. **팩션 규칙은 ModSettings에 저장된다.** 현재 코드는 이를 월드 세이브 전용 컴포넌트에 보관하지 않는다.
 10. **다른 모드와의 패치 충돌 가능성이 있다.** 습격 Prefix가 실행된 뒤 다른 Prefix가 같은 `IncidentParms` 값을 다시 덮거나, 이후 도착 방식 worker가 별도 위치를 선택할 수 있다.
@@ -492,7 +491,7 @@ transpiler는 발견한 worker의 IL 명령을 순회하며, `OpCodes.Call`이�
 | [WorldDirectionResolver.cs](Source/WorldDirectionResolver.cs) | 가장 가까운 팩션 정착지와 월드 벡터를 이용한 4방향 계산 |
 | [CornerWeaver.cs](Source/CornerWeaver.cs) | 월드 계산 4방향 결과를 코너 포함 8방향으로 재분배 |
 | [Types.cs](Source/Types.cs) | `EdgeDir` 및 런타임 `Weights8` |
-| [SpaceMapGuard.cs](Source/SpaceMapGuard.cs) | 우주형 맵 휴리스틱 판정 |
+| [SpaceMapGuard.cs](Source/SpaceMapGuard.cs) | RimWorld 행성 레이어의 `isSpace` 값으로 우주 맵 판정 |
 | [CaravanClashGuard.cs](Source/CaravanClashGuard.cs) | World Domination 카라반 충돌 맵 제외 판정 |
 
 ## 13. 빌드 및 개발

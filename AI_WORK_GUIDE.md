@@ -28,7 +28,7 @@
 | `Source/WorldDirectionResolver.cs` | 월드의 인접 정착지 방향을 이용한 방향 가중치 계산 |
 | `Source/CornerWeaver.cs` | 4방향 가중치를 8방향(코너 포함)으로 분배 |
 | `Source/Types.cs` | 방향 열거형과 런타임 가중치 자료형 |
-| `Source/SpaceMapGuard.cs` | 우주·소행성 등 특수 맵에서 강제 조향을 피하는 판정 |
+| `Source/SpaceMapGuard.cs` | `map.Tile.LayerDef.isSpace` 기반 우주 레이어 판정 |
 | `Source/CaravanClashGuard.cs` | World Domination 카라반 충돌 맵의 외부 조향 제외 판정 |
 | `Source/ForceRaidDirection.csproj` | .NET 10 프로젝트 및 RimWorld/Harmony 참조 |
 | `README.md` | 일반 습격·맨헌터의 전체 방향 제어 로직 및 설정 저장 구조 상세 설명 |
@@ -56,7 +56,8 @@
 - 전역 설정은 `ModSettings`에 저장된다. 기존 필드명과 기본값을 변경하면 기존 사용자 설정에 영향을 줄 수 있다.
 - Harmony 패치는 `PatchAll(typeof(Mod_ForceRaidDirection).Assembly)`로 모드 어셈블리를 명시해 등록한다. 패치 대상 메서드와 시그니처는 RimWorld 1.7 기준으로 확인한다.
 - `null`을 정상적인 선택값으로 사용하는 매개변수·필드는 nullable 형식(`Type?`)으로 선언한다. 리플렉션 결과를 값 형식으로 변환할 때는 null 여부를 먼저 확인한다.
-- 특수 맵 제외 판정은 선택적 모드에 대한 컴파일 참조를 추가하지 않도록 리플렉션/Def 이름 기반으로 유지한다.
+- 우주 맵 제외 판정은 RimWorld 1.7의 `map.Tile.Valid && map.Tile.LayerDef.isSpace`만 사용한다. 타일 무효 또는 바이옴/Parent Def 이름의 단순 부분 문자열을 근거로 일반 맵을 제외하지 않는다.
+- World Domination 카라반 충돌 맵 제외는 `CaravanClashGuard`의 타입/속성 리플렉션 판정으로 별도 유지한다.
 - 현재 코드의 세부 패치 조건 및 예외 처리는 실제 `Patch_RaidEnemy.cs`와 유틸리티 구현을 기준으로 확인한다. 문서만으로 게임 동작을 단정하지 않는다.
 - Combat Extended에 대한 직접 컴파일 참조는 두지 않는다. 해당 모드 전용 타입을 새로 사용하게 되면 필수 의존성으로 만들기 전에 리플렉션 등 선택적 호환 방식을 검토한다.
 

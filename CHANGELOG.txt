@@ -1,3 +1,8 @@
+v1.0.14
+- [수정] 우주 맵 판정을 Def 이름/음수 타일 휴리스틱에서 RimWorld 1.7 `map.Tile.LayerDef.isSpace` 기준으로 변경해 일반 맵 오탐 방지
+- [문서] README.md 및 AI_WORK_GUIDE.md의 우주 맵 판정 설명을 실제 레이어 기준으로 갱신
+- [버전] 누적 커밋 수 14에 맞춰 PATCH 버전 갱신
+
 v1.0.13
 - [문서] README.md 신규 작성: 일반 습격·맨헌터 진입 제어, 8방향 가중치·월드 정착지 계산·코너 분배·스폰 밴드·fallback 흐름을 상세 설명
 - [문서] 설정 우선순위, ModSettings 저장 구조, 예외 맵 판정, transpiler 적용 범위 및 구현상 주의사항 기록
