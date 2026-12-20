@@ -1,6 +1,8 @@
 # AI_WORK_GUIDE.md — Force Raid Direction
 
 > 작업 시작 전 [RimWorldModBase README.MD](https://github.com/RimWorldLilly/RimWorldModBase/blob/master/README.MD)를 처음부터 끝까지 읽고 공통 규칙을 적용한다.
+>
+> 로직을 파악할 때는 이 저장소의 [README.md](README.md)를 먼저 읽고, 세부 구현은 아래 소스 파일을 직접 확인한다.
 
 ## 1. 프로젝트 개요
 
@@ -18,7 +20,7 @@
 | 경로 | 역할 |
 |---|---|
 | `Source/ModEntry.cs` | 모드 진입, Harmony 패치 등록, 전역 설정 UI |
-| `Source/ForceRaidDirectionSettings.cs` | 전역 방향 가중치와 세이브별 팩션 규칙 저장 |
+| `Source/ForceRaidDirectionSettings.cs` | 전역 방향 가중치와 ModSettings 기반 팩션 규칙 저장 |
 | `Source/AdvancedRulesWindow.cs` | 팩션별 방향 규칙 편집 창 |
 | `Source/Patch_RaidEnemy.cs` | 적대 습격 생성/도착 처리 패치 |
 | `Source/SpawnEdgeUtility.cs` | 맵 가장자리·코너의 스폰 위치 계산 |
@@ -29,6 +31,7 @@
 | `Source/SpaceMapGuard.cs` | 우주·소행성 등 특수 맵에서 강제 조향을 피하는 판정 |
 | `Source/CaravanClashGuard.cs` | World Domination 카라반 충돌 맵의 외부 조향 제외 판정 |
 | `Source/ForceRaidDirection.csproj` | .NET 10 프로젝트 및 RimWorld/Harmony 참조 |
+| `README.md` | 일반 습격·맨헌터의 전체 방향 제어 로직 및 설정 저장 구조 상세 설명 |
 | `Build.bat` | 저장소 루트에서 실행하는 Release 빌드 스크립트 |
 | `tools/Publish-SteamWorkshop.ps1` | Workshop 업로드용 파일 스테이징 및 선택적 SteamCMD 업로드 |
 
@@ -42,14 +45,14 @@
 - 여러 방향에서 진입하는 습격을 단일 방향으로 제한하는 옵션을 제공한다.
 - '대기 후 공격' 습격 전략을 즉시 공격으로 전환하는 옵션을 제공한다.
 - 맨헌터 무리에도 방향 제어를 적용할 수 있다.
-- 세이브별 팩션 규칙 창에서 팩션마다 별도의 방향 가중치와 활성화 여부를 설정한다.
+- 팩션별 규칙 창에서 팩션마다 별도의 방향 가중치와 활성화 여부를 설정한다. 규칙은 현재 구현상 ModSettings 사전에 직렬화된다.
 - 디버그 로그 옵션으로 도착 방식, 유효 스폰 밴드, 가중치 및 선택된 스폰 위치를 기록한다.
 - 우주형 맵과 특정 카라반 충돌 맵에서는 일반적인 가장자리 조향을 건너뛰도록 방어 코드를 둔다.
 
 ## 4. 구현 및 호환성 주의사항
 
 - 방향은 맵 기준이다. `Left=West`, `Right=East`, `Top=North`, `Bottom=South`이며 대각선 네 방향도 별도 가중치를 가진다.
-- 팩션 규칙은 `Faction.GetUniqueLoadID()`를 키로 저장되는 세이브 데이터다. 저장 키나 Scribe 구조를 변경할 때 기존 세이브 호환성을 검토한다.
+- 팩션 규칙은 `Faction.GetUniqueLoadID()`를 키로 `ForceRaidDirectionSettings : ModSettings`의 사전에 저장된다. `WorldComponent` 기반 개별 월드 세이브 저장이 아니므로 저장 범위를 설명하거나 변경할 때 이 차이를 유지한다.
 - 전역 설정은 `ModSettings`에 저장된다. 기존 필드명과 기본값을 변경하면 기존 사용자 설정에 영향을 줄 수 있다.
 - Harmony 패치는 `PatchAll(typeof(Mod_ForceRaidDirection).Assembly)`로 모드 어셈블리를 명시해 등록한다. 패치 대상 메서드와 시그니처는 RimWorld 1.7 기준으로 확인한다.
 - `null`을 정상적인 선택값으로 사용하는 매개변수·필드는 nullable 형식(`Type?`)으로 선언한다. 리플렉션 결과를 값 형식으로 변환할 때는 null 여부를 먼저 확인한다.
