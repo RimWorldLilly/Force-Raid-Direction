@@ -1,3 +1,5 @@
+[AI 작업 가이드](AI_WORK_GUIDE.md) | [공통 개발 지침](https://github.com/RimWorldLilly/RimWorldModBase/blob/master/README.MD)
+
 # Force Raid Direction
 
 RimWorld 1.7에서 적대 습격과 선택적으로 맨헌터 무리의 진입 방향을 제어하는 모드다. 방향은 맵 기준 8개 구역(상·하·좌·우 및 네 모서리)으로 나누며, 각 방향의 가중치와 가장자리 안쪽 스폰 폭을 사용해 진입 위치를 선택한다.
