@@ -38,6 +38,9 @@
 ## 3. 현재 제공 기능
 
 - 습격의 진입 방향을 좌·우·상·하 및 네 모서리의 8방향 가중치로 설정한다.
+- 선택 방식으로 기존 확률 가중치 방식 또는 8방향 우선순위 방식을 고를 수 있다. 새 설정이 없는 기존 설치는 확률 방식을 유지한다.
+- 우선순위 방식은 전역 8방향 목록을 드래그하거나 최우선/최후순위 이동 버튼으로 정렬하며, 모든 팩션에 공통 적용된다.
+- 우선순위 진입은 각 밴드를 전체 검사해 안개가 없는 Standable 셀을 우선 찾고, 없으면 Walkable 셀을 사용한다. 첫 번째 사용 가능 방향만 선택한다.
 - 기본 방향 가중치를 지정하고, 각 방향의 실제 정규화 비율을 UI에 표시한다.
 - 가장자리 중앙 구간과 모서리 구간의 분배 비율을 조정한다.
 - 선택된 가장자리/모서리 안쪽의 스폰 밴드 폭을 설정한다.
@@ -54,6 +57,10 @@
 - 방향은 맵 기준이다. `Left=West`, `Right=East`, `Top=North`, `Bottom=South`이며 대각선 네 방향도 별도 가중치를 가진다.
 - 팩션 규칙은 `Faction.GetUniqueLoadID()`를 키로 `ForceRaidDirectionSettings : ModSettings`의 사전에 저장된다. `WorldComponent` 기반 개별 월드 세이브 저장이 아니므로 저장 범위를 설명하거나 변경할 때 이 차이를 유지한다.
 - 전역 설정은 `ModSettings`에 저장된다. 기존 필드명과 기본값을 변경하면 기존 사용자 설정에 영향을 줄 수 있다.
+- `DirectionSelectionMode`는 0=확률, 1=우선순위다. 기본값은 0으로 유지해 기존 사용자의 가중치 설정을 보존한다. `DirectionPriorityOrder`는 `EdgeDir` 정수값 8개를 중복 없이 저장한다.
+- 확률 방식의 `Weight*` 및 팩션별 `FactionEdgeRule`은 우선순위 방식에서 사용하지 않는다. 우선순위 목록은 전역이며 일반 습격과 맨헌터에 공통 적용된다.
+- 일반 습격 우선순위 검색은 `SpawnBandUtility.TryPickPriorityBandCell`에서 각 밴드를 전수 검사한다. 모든 방향이 불가능하면 `spawnCenter`를 강제로 임의 가장자리로 설정하지 않고 바닐라 위치 결정에 맡긴다.
+- 맨헌터 우선순위 검색은 `ManhunterEntryForcer.TryFindFirstPriorityDirection`에서 `RCellFinder` 검색을 순서대로 호출한다. 모든 우선순위 검색이 실패하면 원래 바닐라 검색으로 되돌아간다.
 - Harmony 패치는 `PatchAll(typeof(Mod_ForceRaidDirection).Assembly)`로 모드 어셈블리를 명시해 등록한다. 패치 대상 메서드와 시그니처는 RimWorld 1.7 기준으로 확인한다.
 - 일반 습격의 선택 스폰 중심은 `Patch_RaidEnemy_TryExecuteWorker`의 스레드별 임시 컨텍스트에 실행 중에만 저장된다. `PawnsArrivalModeWorker_EdgeWalkIn`과 `PawnsArrivalModeWorker_EdgeDrop`의 `TryResolveRaidSpawnCenter` 완료 후 Postfix가 이를 다시 적용한다. Prefix/Postfix/Finalizer의 컨텍스트 설정·정리 순서를 끊지 않는다.
 - `CoerceMultiSideToSingleEdge`는 `EdgeWalkInDistributedGroups`도 `EdgeWalkIn`으로 변환한다(해당 Def가 존재할 때).
@@ -79,6 +86,7 @@
 - 전역 모드 옵션과 팩션별 고급 규칙 창의 사용자 표시 문구는 C# 코드에 직접 영어 문장으로 작성하지 않는다.
 - 번역 키는 `TSA_ForceRaidDirection_` 접두사를 사용하며, `Languages/English/Keyed/ForceRaidDirection.xml`과 `Languages/Korean/Keyed/ForceRaidDirection.xml`에 같은 키 집합을 유지한다.
 - UI의 문구·버튼·툴팁·상태 안내·확인 대화상자는 모두 `Translate()`를 사용한다. 로그의 진단 문구는 게임 내 UI 번역 대상이 아니다.
+- 우선순위 UI의 선택 방식, 방향 목록, 최우선/최후순위 버튼, 드래그 안내 키를 영어와 한국어 XML에 동일하게 유지한다. 순서 초기화 버튼은 제공하지 않는다.
 - 기존 설정 필드와 Scribe 키를 변경하지 않는다. 번역 추가는 설정 저장 형식에 영향을 주지 않아야 한다.
 - 새 UI 문구를 추가하거나 수정하면 영어·한국어 XML을 함께 갱신하고 두 파일의 키 집합이 동일한지 확인한다.
 - 원작 저장소와 이 저장소를 확인한 결과 별도 `Languages/` 언어 폴더는 없으므로 현재 번역 지원은 필수 언어인 영어와 한국어로 관리한다.

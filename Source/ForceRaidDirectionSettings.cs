@@ -7,6 +7,59 @@ namespace TSA.ForceRaidDirection
 {
     public class ForceRaidDirectionSettings : ModSettings
     {
+        public const int WeightedSelectionMode = 0;
+        public const int PrioritySelectionMode = 1;
+        private static readonly int[] DefaultPriorityOrder =
+        {
+            (int)EdgeDir.Top, (int)EdgeDir.RightTop, (int)EdgeDir.Right, (int)EdgeDir.RightBottom,
+            (int)EdgeDir.Bottom, (int)EdgeDir.LeftBottom, (int)EdgeDir.Left, (int)EdgeDir.LeftTop
+        };
+
+        public int DirectionSelectionMode = WeightedSelectionMode;
+        public List<int> DirectionPriorityOrder = CreateDefaultPriorityOrder();
+        public bool UsePriorityMode => DirectionSelectionMode == PrioritySelectionMode;
+
+        public static List<int> CreateDefaultPriorityOrder()
+        {
+            return new List<int>(DefaultPriorityOrder);
+        }
+
+        public void NormalizePriorityOrder()
+        {
+            if (DirectionPriorityOrder != null && DirectionPriorityOrder.Count == 8)
+            {
+                var seen = new bool[8];
+                bool valid = true;
+                foreach (int direction in DirectionPriorityOrder)
+                {
+                    if (direction < 0 || direction >= 8 || seen[direction])
+                    {
+                        valid = false;
+                        break;
+                    }
+                    seen[direction] = true;
+                }
+                if (valid)
+                    return;
+            }
+
+            var normalized = new List<int>(8);
+            if (DirectionPriorityOrder != null)
+            {
+                foreach (int direction in DirectionPriorityOrder)
+                {
+                    if (direction >= 0 && direction < 8 && !normalized.Contains(direction))
+                        normalized.Add(direction);
+                }
+            }
+
+            foreach (int direction in DefaultPriorityOrder)
+            {
+                if (!normalized.Contains(direction))
+                    normalized.Add(direction);
+            }
+            DirectionPriorityOrder = normalized;
+        }
         // Global default weights (8 directions)
         public int WeightLeft = 50;
         public int WeightRight = 50;
@@ -38,11 +91,14 @@ namespace TSA.ForceRaidDirection
         // Debug
         public bool DebugLogging = true;
 
-        // Per-faction rules (per savegame)
+        // Per-faction weight rules (used only by the weighted selection method).
         public Dictionary<string, FactionEdgeRule> RulesByFactionId = new Dictionary<string, FactionEdgeRule>();
 
         public override void ExposeData()
         {
+            Scribe_Values.Look(ref DirectionSelectionMode, nameof(DirectionSelectionMode), WeightedSelectionMode);
+            Scribe_Collections.Look(ref DirectionPriorityOrder, nameof(DirectionPriorityOrder), LookMode.Value);
+            NormalizePriorityOrder();
             Scribe_Values.Look(ref WeightLeft, nameof(WeightLeft), 100);
             Scribe_Values.Look(ref WeightRight, nameof(WeightRight), 0);
             Scribe_Values.Look(ref WeightTop, nameof(WeightTop), 0);
@@ -79,6 +135,7 @@ namespace TSA.ForceRaidDirection
 
         private void ClampAll()
         {
+            DirectionSelectionMode = Mathf.Clamp(DirectionSelectionMode, WeightedSelectionMode, PrioritySelectionMode);
             EdgeBandWidth = Mathf.Clamp(EdgeBandWidth, 2, 24);
             SegmentCenterFraction = Mathf.Clamp01(SegmentCenterFraction);
 

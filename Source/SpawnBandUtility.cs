@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
 using UnityEngine;
@@ -176,6 +177,78 @@ namespace TSA.ForceRaidDirection
                 if (c.InBounds(map) && !c.Fogged(map) && c.Walkable(map))
                     return true;
             }
+            return false;
+        }
+
+        public static bool TryPickPriorityBandCell(
+            Map map, IList<int> priorityOrder, int bandWidth,
+            out EdgeDir chosen, out IntVec3 cell)
+        {
+            chosen = EdgeDir.Left;
+            cell = IntVec3.Invalid;
+            if (map == null || priorityOrder == null)
+                return false;
+
+            var visited = new bool[8];
+            for (int i = 0; i < priorityOrder.Count; i++)
+            {
+                int rawDirection = priorityOrder[i];
+                if (rawDirection < 0 || rawDirection >= visited.Length || visited[rawDirection])
+                    continue;
+
+                visited[rawDirection] = true;
+                var direction = (EdgeDir)rawDirection;
+                var band = GetBandRect(map, direction, bandWidth);
+                if (TryFindSpawnCellInPriorityBand(map, band, out cell))
+                {
+                    chosen = direction;
+                    return true;
+                }
+            }
+
+            cell = IntVec3.Invalid;
+            return false;
+        }
+
+        // Scan every cell so a narrow usable band is not skipped by random sampling.
+        // Prefer Standable cells, then Walkable cells; reservoir sampling keeps the
+        // final spawn position random without allocating a list.
+        private static bool TryFindSpawnCellInPriorityBand(Map map, CellRect band, out IntVec3 cell)
+        {
+            cell = IntVec3.Invalid;
+            if (map == null || band.Area <= 0)
+                return false;
+
+            for (int pass = 0; pass < 2; pass++)
+            {
+                int foundCount = 0;
+                IntVec3 selected = IntVec3.Invalid;
+
+                for (int z = band.minZ; z <= band.maxZ; z++)
+                {
+                    for (int x = band.minX; x <= band.maxX; x++)
+                    {
+                        var candidate = new IntVec3(x, 0, z);
+                        if (!candidate.InBounds(map) || candidate.Fogged(map))
+                            continue;
+
+                        bool eligible = pass == 0 ? candidate.Standable(map) : candidate.Walkable(map);
+                        if (!eligible)
+                            continue;
+
+                        foundCount++;
+                        if (Rand.Range(0, foundCount) == 0)
+                            selected = candidate;
+                    }
+                }
+
+                if (foundCount > 0 && selected.IsValid)
+                {
+                    cell = selected;
+                    return true;
+                }
+            }
+
             return false;
         }
 

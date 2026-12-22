@@ -58,4 +58,13 @@
   <TSA_ForceRaidDirection_HeaderFromVillage>From village</TSA_ForceRaidDirection_HeaderFromVillage>
   <TSA_ForceRaidDirection_HeaderDistributeEqually>Distribute equally</TSA_ForceRaidDirection_HeaderDistributeEqually>
   <TSA_ForceRaidDirection_NoCurrentMap>No current map found.</TSA_ForceRaidDirection_NoCurrentMap>
+  <TSA_ForceRaidDirection_SelectionMethodLabel>Direction selection method</TSA_ForceRaidDirection_SelectionMethodLabel>
+  <TSA_ForceRaidDirection_WeightedModeButton>Probability method</TSA_ForceRaidDirection_WeightedModeButton>
+  <TSA_ForceRaidDirection_PriorityModeButton>Priority method</TSA_ForceRaidDirection_PriorityModeButton>
+  <TSA_ForceRaidDirection_PriorityOrderHeader>Direction priority order</TSA_ForceRaidDirection_PriorityOrderHeader>
+  <TSA_ForceRaidDirection_PriorityModeSummary>Checks directions from highest to lowest priority and uses the first entry area with a valid spawn cell.</TSA_ForceRaidDirection_PriorityModeSummary>
+  <TSA_ForceRaidDirection_PriorityMoveToFirst>Move to top priority</TSA_ForceRaidDirection_PriorityMoveToFirst>
+  <TSA_ForceRaidDirection_PriorityMoveToLast>Move to last priority</TSA_ForceRaidDirection_PriorityMoveToLast>
+  <TSA_ForceRaidDirection_PriorityDragHint>Select a row, then drag its grip to reorder it. You can also move the selected direction directly to the first or last priority.</TSA_ForceRaidDirection_PriorityDragHint>
+  <TSA_ForceRaidDirection_PriorityFactionRulesHint>Faction-specific weights are used only in Probability mode. Priority mode uses the same direction order for all factions.</TSA_ForceRaidDirection_PriorityFactionRulesHint>
 </LanguageData>

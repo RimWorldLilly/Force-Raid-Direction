@@ -140,9 +140,28 @@ namespace TSA.ForceRaidDirection
         {
             center = IntVec3.Invalid;
             rot = Rot4.Random;
+            wl = wr = wt = wb = wlt = wrt = wlb = wrb = 0;
+
+            int band = s.EdgeBandWidth > 0 ? s.EdgeBandWidth : 12;
+            if (s.UsePriorityMode)
+            {
+                s.NormalizePriorityOrder();
+                if (SpawnBandUtility.TryPickPriorityBandCell(map, s.DirectionPriorityOrder, band, out chosen, out var priorityCell)
+                    && priorityCell.IsValid)
+                {
+                    center = priorityCell;
+                    rot = SpawnEdgeUtility.DesiredRotationFor(chosen, map, priorityCell);
+                }
+                else
+                {
+                    chosen = EdgeDir.Left;
+                    if (s.DebugLogging)
+                        SpawnEdgeUtility.LogDebug("[Priority] No usable entry cell in any configured direction; keep vanilla spawn resolution.");
+                }
+                return;
+            }
 
             s.GetWeightsFor(faction, out wl, out wr, out wt, out wb, out wlt, out wrt, out wlb, out wrb);
-
             if (wl + wr + wt + wb + wlt + wrt + wlb + wrb == 0)
             {
                 if (faction != null && WorldDirectionResolver.TryCompute8DirFromNearestSettlement(map, faction, out var derived))
@@ -156,9 +175,7 @@ namespace TSA.ForceRaidDirection
                 }
             }
 
-            int band = s.EdgeBandWidth > 0 ? s.EdgeBandWidth : 12;
             chosen = SpawnEdgeUtility.TryPickWeightedDir(map, wl, wr, wt, wb, wlt, wrt, wlb, wrb, band);
-
             if (SpawnEdgeUtility.TryPickBandCell(map, chosen, band, out var spawnCell) && spawnCell.IsValid)
             {
                 center = spawnCell;
@@ -226,9 +243,11 @@ namespace TSA.ForceRaidDirection
                 string facName = parms.faction != null
                     ? $"{parms.faction.Name} ({parms.faction.def?.defName})"
                     : "no faction";
+                string reason = s.UsePriorityMode
+                    ? "[Priority] No configured direction had a usable entry cell; vanilla spawn resolution will handle the raid."
+                    : $"Dir chosen: {chosen}; no valid cell found (arrivalMode will handle).";
                 SpawnEdgeUtility.LogDebug(
-                    $"Dir chosen: {chosen}; no valid cell found (arrivalMode will handle). " +
-                    $"weights L={wl} R={wr} T={wt} B={wb} LT={wlt} RT={wrt} LB={wlb} RB={wrb} band={s.EdgeBandWidth}; faction={facName}");
+                    $"{reason} weights L={wl} R={wr} T={wt} B={wb} LT={wlt} RT={wrt} LB={wlb} RB={wrb} band={s.EdgeBandWidth}; faction={facName}");
             }
         }
 
@@ -422,6 +441,35 @@ namespace TSA.ForceRaidDirection
                    && !SpaceMapGuard.IsSpaceLike(map);
         }
 
+        private static bool TryFindFirstPriorityDirection(
+            Map map, float roadChance, int band, Predicate<IntVec3>? extraValidator,
+            out EdgeDir chosen, out IntVec3 result)
+        {
+            chosen = EdgeDir.Left;
+            result = IntVec3.Invalid;
+            var settings = Mod_ForceRaidDirection.Settings;
+            if (settings == null)
+                return false;
+
+            settings.NormalizePriorityOrder();
+            foreach (int rawDirection in settings.DirectionPriorityOrder)
+            {
+                var direction = (EdgeDir)rawDirection;
+                Predicate<IntVec3> bandValidator = c => IsInDirBand(map, c, direction, band);
+                Predicate<IntVec3> combined = extraValidator == null
+                    ? bandValidator
+                    : new Predicate<IntVec3>(c => bandValidator(c) && extraValidator(c));
+
+                if (RCellFinder.TryFindRandomPawnEntryCell(out result, map, roadChance, true, combined))
+                {
+                    chosen = direction;
+                    return true;
+                }
+            }
+            result = IntVec3.Invalid;
+            return false;
+        }
+
         // Matches 4-arg overload
         public static bool TryFindForced4(out IntVec3 result, Map map, float roadChance, bool allowFogged)
         {
@@ -429,27 +477,41 @@ namespace TSA.ForceRaidDirection
                 return RCellFinder.TryFindRandomPawnEntryCell(out result, map, roadChance, allowFogged);
 
             var s = Mod_ForceRaidDirection.Settings;
-            s.GetWeightsFor(null, out int wl, out int wr, out int wt, out int wb, out int wlt, out int wrt, out int wlb, out int wrb);
             int band = s.EdgeBandWidth > 0 ? s.EdgeBandWidth : 12;
-            var chosen = SpawnEdgeUtility.TryPickWeightedDir(map, wl, wr, wt, wb, wlt, wrt, wlb, wrb, band);
 
+            if (s.UsePriorityMode)
+            {
+                if (TryFindFirstPriorityDirection(map, roadChance, band, null, out var priorityDirection, out result))
+                {
+                    if (s.DebugLogging)
+                    {
+                        int rank = s.DirectionPriorityOrder.IndexOf((int)priorityDirection) + 1;
+                        SpawnEdgeUtility.LogDebug($"[Manhunter][Priority] selected {priorityDirection} at rank {rank}; entry={result}; band={band}.");
+                    }
+                    return true;
+                }
+
+                if (s.DebugLogging)
+                    SpawnEdgeUtility.LogDebug("[Manhunter][Priority] No usable configured direction; falling back to vanilla entry search.");
+                return RCellFinder.TryFindRandomPawnEntryCell(out result, map, roadChance, allowFogged);
+            }
+
+            s.GetWeightsFor(null, out int wl, out int wr, out int wt, out int wb, out int wlt, out int wrt, out int wlb, out int wrb);
+            var chosen = SpawnEdgeUtility.TryPickWeightedDir(map, wl, wr, wt, wb, wlt, wrt, wlb, wrb, band);
             Predicate<IntVec3> bandValidator = c => IsInDirBand(map, c, chosen, band);
 
-            // Prefer constrained search (allow fogged like vanilla usually does)
             if (RCellFinder.TryFindRandomPawnEntryCell(out result, map, roadChance, true, bandValidator))
             {
                 if (s.DebugLogging)
                 {
                     var rot = SpawnEdgeUtility.DesiredRotationFor(chosen, map, result);
-                    const string facName = "Manhunters";
                     SpawnEdgeUtility.LogDebug(
                         $"Dir chosen: {chosen}; spawnCenter={result} rot={rot.AsInt}; " +
-                        $"weights L={wl} R={wr} T={wt} B={wb} LT={wlt} RT={wrt} LB={wlb} RB={wrb} band={band}; faction={facName}");
+                        $"weights L={wl} R={wr} T={wt} B={wb} LT={wlt} RT={wrt} LB={wlb} RB={wrb} band={band}; faction=Manhunters");
                 }
                 return true;
             }
 
-            // Fallback to vanilla 4-arg so incident cannot fail
             if (s.DebugLogging) SpawnEdgeUtility.LogDebug("[Manhunter] Constrained search failed; falling back to vanilla entry.");
             return RCellFinder.TryFindRandomPawnEntryCell(out result, map, roadChance, allowFogged);
         }
@@ -461,10 +523,27 @@ namespace TSA.ForceRaidDirection
                 return RCellFinder.TryFindRandomPawnEntryCell(out result, map, roadChance, allowFogged, extraValidator);
 
             var s = Mod_ForceRaidDirection.Settings;
-            s.GetWeightsFor(null, out int wl, out int wr, out int wt, out int wb, out int wlt, out int wrt, out int wlb, out int wrb);
             int band = s.EdgeBandWidth > 0 ? s.EdgeBandWidth : 12;
-            var chosen = SpawnEdgeUtility.TryPickWeightedDir(map, wl, wr, wt, wb, wlt, wrt, wlb, wrb, band);
 
+            if (s.UsePriorityMode)
+            {
+                if (TryFindFirstPriorityDirection(map, roadChance, band, extraValidator, out var priorityDirection, out result))
+                {
+                    if (s.DebugLogging)
+                    {
+                        int rank = s.DirectionPriorityOrder.IndexOf((int)priorityDirection) + 1;
+                        SpawnEdgeUtility.LogDebug($"[Manhunter][Priority] selected {priorityDirection} at rank {rank}; entry={result}; band={band}.");
+                    }
+                    return true;
+                }
+
+                if (s.DebugLogging)
+                    SpawnEdgeUtility.LogDebug("[Manhunter][Priority] No usable configured direction satisfying the extra validator; falling back to vanilla entry search.");
+                return RCellFinder.TryFindRandomPawnEntryCell(out result, map, roadChance, allowFogged, extraValidator);
+            }
+
+            s.GetWeightsFor(null, out int wl, out int wr, out int wt, out int wb, out int wlt, out int wrt, out int wlb, out int wrb);
+            var chosen = SpawnEdgeUtility.TryPickWeightedDir(map, wl, wr, wt, wb, wlt, wrt, wlb, wrb, band);
             Predicate<IntVec3> bandValidator = c => IsInDirBand(map, c, chosen, band);
             Predicate<IntVec3> combined = extraValidator == null ? bandValidator : (c => bandValidator(c) && extraValidator(c));
 
@@ -473,10 +552,9 @@ namespace TSA.ForceRaidDirection
                 if (s.DebugLogging)
                 {
                     var rot = SpawnEdgeUtility.DesiredRotationFor(chosen, map, result);
-                    const string facName = "no faction";
                     SpawnEdgeUtility.LogDebug(
                         $"Dir chosen: {chosen}; spawnCenter={result} rot={rot.AsInt}; " +
-                        $"weights L={wl} R={wr} T={wt} B={wb} LT={wlt} RT={wrt} LB={wlb} RB={wrb} band={band}; faction={facName}");
+                        $"weights L={wl} R={wr} T={wt} B={wb} LT={wlt} RT={wrt} LB={wlb} RB={wrb} band={band}; faction=no faction");
                 }
                 return true;
             }
