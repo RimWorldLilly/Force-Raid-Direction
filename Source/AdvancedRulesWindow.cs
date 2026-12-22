@@ -44,7 +44,7 @@ namespace TSA.ForceRaidDirection
         public override void DoWindowContents(Rect inRect)
         {
             Text.Font = GameFont.Medium;
-            Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width, 34f), "TSA_ForceRaidDirection_AdvancedRulesTitle".Translate());
+            Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width, 34f), "TSA_ForceRaidDirection_AdvancedRulesTitle".Translate().ToString());
             Text.Font = GameFont.Small;
 
             Rect body = new Rect(inRect.x, inRect.y + 38f, inRect.width, inRect.height - 78f);
@@ -99,18 +99,18 @@ namespace TSA.ForceRaidDirection
                     if (_settings.DebugLogging)
                         Log.Message($"[TSA.ForceRaidDirection][UI] {(rule.Enabled ? "Enabled" : "Disabled")} rule for {fac.GetUniqueLoadID()} {fac.Name}");
                 }
-                TooltipHandler.TipRegion(iconRect, (rule.Enabled ? "TSA_ForceRaidDirection_StatusEnabled" : "TSA_ForceRaidDirection_StatusDisabled").Translate());
+                TooltipHandler.TipRegion(iconRect, (rule.Enabled ? "TSA_ForceRaidDirection_StatusEnabled" : "TSA_ForceRaidDirection_StatusDisabled").Translate().ToString());
 
                 Rect fromRect = new Rect(enableColRect.xMax + 6f, row.y, 180f, row.height);
-                if (Widgets.ButtonText(fromRect, "TSA_ForceRaidDirection_FromVillageButton".Translate()))
+                if (Widgets.ButtonText(fromRect, "TSA_ForceRaidDirection_FromVillageButton".Translate().ToString()))
                 {
                     TryApplyFromVillage8(fac, rule);
                 }
-                TooltipHandler.TipRegion(fromRect, "TSA_ForceRaidDirection_FromVillageTooltip".Translate());
+                TooltipHandler.TipRegion(fromRect, "TSA_ForceRaidDirection_FromVillageTooltip".Translate().ToString());
 
                 // Distribute equally button
                 Rect equalRect = new Rect(fromRect.xMax + 6f, row.y, 180f, row.height);
-                if (Widgets.ButtonText(equalRect, "TSA_ForceRaidDirection_DistributeEquallyButton".Translate()))
+                if (Widgets.ButtonText(equalRect, "TSA_ForceRaidDirection_DistributeEquallyButton".Translate().ToString()))
                 {
                     rule.Left = rule.Right = rule.Top = rule.Bottom =
                     rule.LeftTop = rule.RightTop = rule.LeftBottom = rule.RightBottom = 50;
@@ -118,7 +118,7 @@ namespace TSA.ForceRaidDirection
                     if (_settings.DebugLogging)
                         Log.Message($"[TSA.ForceRaidDirection][UI] {fac.GetUniqueLoadID()} {fac.Name}: distributed equally (8-dir) → 50");
                 }
-                TooltipHandler.TipRegion(equalRect, "TSA_ForceRaidDirection_DistributeEquallyTooltip".Translate());
+                TooltipHandler.TipRegion(equalRect, "TSA_ForceRaidDirection_DistributeEquallyTooltip".Translate().ToString());
 
                 cy += rowH + pad;
 
@@ -128,15 +128,15 @@ namespace TSA.ForceRaidDirection
                     float lt = rule.LeftTop, rt = rule.RightTop, lb = rule.LeftBottom, rb = rule.RightBottom;
                     float sum = Mathf.Max(0.0001f, l + r + t + b + lt + rt + lb + rb);
 
-                    cy = DrawEdgeSlider(viewRect, cy, "TSA_ForceRaidDirection_DirectionTop".Translate(), ref rule.Top, Percent(sum, t), fac.Name);
-                    cy = DrawEdgeSlider(viewRect, cy, "TSA_ForceRaidDirection_DirectionBottom".Translate(), ref rule.Bottom, Percent(sum, b), fac.Name);
-                    cy = DrawEdgeSlider(viewRect, cy, "TSA_ForceRaidDirection_DirectionRight".Translate(), ref rule.Right, Percent(sum, r), fac.Name);
-                    cy = DrawEdgeSlider(viewRect, cy, "TSA_ForceRaidDirection_DirectionLeft".Translate(), ref rule.Left, Percent(sum, l), fac.Name);
+                    cy = DrawEdgeSlider(viewRect, cy, "TSA_ForceRaidDirection_DirectionTop".Translate().ToString(), ref rule.Top, Percent(sum, t), fac.Name);
+                    cy = DrawEdgeSlider(viewRect, cy, "TSA_ForceRaidDirection_DirectionBottom".Translate().ToString(), ref rule.Bottom, Percent(sum, b), fac.Name);
+                    cy = DrawEdgeSlider(viewRect, cy, "TSA_ForceRaidDirection_DirectionRight".Translate().ToString(), ref rule.Right, Percent(sum, r), fac.Name);
+                    cy = DrawEdgeSlider(viewRect, cy, "TSA_ForceRaidDirection_DirectionLeft".Translate().ToString(), ref rule.Left, Percent(sum, l), fac.Name);
 
-                    cy = DrawEdgeSlider(viewRect, cy, "TSA_ForceRaidDirection_DirectionRightTop".Translate(), ref rule.RightTop, Percent(sum, rt), fac.Name);
-                    cy = DrawEdgeSlider(viewRect, cy, "TSA_ForceRaidDirection_DirectionLeftTop".Translate(), ref rule.LeftTop, Percent(sum, lt), fac.Name);
-                    cy = DrawEdgeSlider(viewRect, cy, "TSA_ForceRaidDirection_DirectionRightBottom".Translate(), ref rule.RightBottom, Percent(sum, rb), fac.Name);
-                    cy = DrawEdgeSlider(viewRect, cy, "TSA_ForceRaidDirection_DirectionLeftBottom".Translate(), ref rule.LeftBottom, Percent(sum, lb), fac.Name);
+                    cy = DrawEdgeSlider(viewRect, cy, "TSA_ForceRaidDirection_DirectionRightTop".Translate().ToString(), ref rule.RightTop, Percent(sum, rt), fac.Name);
+                    cy = DrawEdgeSlider(viewRect, cy, "TSA_ForceRaidDirection_DirectionLeftTop".Translate().ToString(), ref rule.LeftTop, Percent(sum, lt), fac.Name);
+                    cy = DrawEdgeSlider(viewRect, cy, "TSA_ForceRaidDirection_DirectionRightBottom".Translate().ToString(), ref rule.RightBottom, Percent(sum, rb), fac.Name);
+                    cy = DrawEdgeSlider(viewRect, cy, "TSA_ForceRaidDirection_DirectionLeftBottom".Translate().ToString(), ref rule.LeftBottom, Percent(sum, lb), fac.Name);
 
                     rule.EnsureAnyPositive();
                 }
@@ -148,14 +148,14 @@ namespace TSA.ForceRaidDirection
             Widgets.EndScrollView();
 
             bool allEnabled = _factions.All(f => GetOrCreateRule(f).Enabled);
-            string toggleLabel = (allEnabled ? "TSA_ForceRaidDirection_DisableAllButton" : "TSA_ForceRaidDirection_EnableAllButton").Translate();
+            string toggleLabel = (allEnabled ? "TSA_ForceRaidDirection_DisableAllButton" : "TSA_ForceRaidDirection_EnableAllButton").Translate().ToString();
 
             Rect toggleRect = footer.LeftPartPixels(180f);
             if (Widgets.ButtonText(toggleRect, toggleLabel))
             {
                 string confirmText = allEnabled
-                    ? "TSA_ForceRaidDirection_ConfirmDisableAll".Translate()
-                    : "TSA_ForceRaidDirection_ConfirmEnableAll".Translate();
+                    ? "TSA_ForceRaidDirection_ConfirmDisableAll".Translate().ToString()
+                    : "TSA_ForceRaidDirection_ConfirmEnableAll".Translate().ToString();
 
                 Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(confirmText, () =>
                 {
@@ -169,10 +169,10 @@ namespace TSA.ForceRaidDirection
             }
 
             Rect fromAllRect = new Rect(toggleRect.xMax + 8f, footer.y, 230f, footer.height);
-            if (Widgets.ButtonText(fromAllRect, "TSA_ForceRaidDirection_FromVillageAllButton".Translate()))
+            if (Widgets.ButtonText(fromAllRect, "TSA_ForceRaidDirection_FromVillageAllButton".Translate().ToString()))
             {
                 Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(
-                    "TSA_ForceRaidDirection_ConfirmFromVillageAll".Translate(),
+                    "TSA_ForceRaidDirection_ConfirmFromVillageAll".Translate().ToString(),
                     () =>
                     {
                         var map = Find.CurrentMap ?? Find.Maps.FirstOrDefault(m => m.IsPlayerHome);
@@ -184,9 +184,9 @@ namespace TSA.ForceRaidDirection
                         }
                     }));
             }
-            TooltipHandler.TipRegion(fromAllRect, "TSA_ForceRaidDirection_FromVillageAllTooltip".Translate());
+            TooltipHandler.TipRegion(fromAllRect, "TSA_ForceRaidDirection_FromVillageAllTooltip".Translate().ToString());
 
-            if (Widgets.ButtonText(footer.RightPartPixels(180f), "TSA_ForceRaidDirection_CloseButton".Translate()))
+            if (Widgets.ButtonText(footer.RightPartPixels(180f), "TSA_ForceRaidDirection_CloseButton".Translate().ToString()))
             {
                 Close();
             }
@@ -195,16 +195,16 @@ namespace TSA.ForceRaidDirection
         private static void DrawHeader(Rect header)
         {
             using (new TextBlock(TextAnchor.MiddleLeft))
-                Widgets.Label(header.LeftPart(0.42f), "TSA_ForceRaidDirection_HeaderFaction".Translate());
+                Widgets.Label(header.LeftPart(0.42f), "TSA_ForceRaidDirection_HeaderFaction".Translate().ToString());
 
             using (new TextBlock(TextAnchor.MiddleCenter))
-                Widgets.Label(new Rect(header.x + header.width * 0.42f, header.y, 90f, header.height), "TSA_ForceRaidDirection_HeaderEnabled".Translate());
+                Widgets.Label(new Rect(header.x + header.width * 0.42f, header.y, 90f, header.height), "TSA_ForceRaidDirection_HeaderEnabled".Translate().ToString());
 
             using (new TextBlock(TextAnchor.MiddleCenter))
-                Widgets.Label(new Rect(header.x + header.width * 0.42f + 96f, header.y, 180f, header.height), "TSA_ForceRaidDirection_HeaderFromVillage".Translate());
+                Widgets.Label(new Rect(header.x + header.width * 0.42f + 96f, header.y, 180f, header.height), "TSA_ForceRaidDirection_HeaderFromVillage".Translate().ToString());
 
             using (new TextBlock(TextAnchor.MiddleCenter))
-                Widgets.Label(new Rect(header.x + header.width * 0.42f + 96f + 186f, header.y, 180f, header.height), "TSA_ForceRaidDirection_HeaderDistributeEqually".Translate());
+                Widgets.Label(new Rect(header.x + header.width * 0.42f + 96f + 186f, header.y, 180f, header.height), "TSA_ForceRaidDirection_HeaderDistributeEqually".Translate().ToString());
         }
 
         private float DrawEdgeSlider(Rect viewRect, float y, string label, ref int value, string pct, string who)
@@ -250,7 +250,7 @@ namespace TSA.ForceRaidDirection
             var map = mapOverride ?? Find.CurrentMap ?? Find.Maps.FirstOrDefault(m => m.IsPlayerHome);
             if (map == null)
             {
-                Messages.Message("TSA_ForceRaidDirection_NoCurrentMap".Translate(), MessageTypeDefOf.RejectInput, false);
+                Messages.Message("TSA_ForceRaidDirection_NoCurrentMap".Translate().ToString(), MessageTypeDefOf.RejectInput, false);
                 return;
             }
 
