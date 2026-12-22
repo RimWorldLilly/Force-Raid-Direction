@@ -62,7 +62,7 @@
   <TSA_ForceRaidDirection_WeightedModeButton>확률 방식</TSA_ForceRaidDirection_WeightedModeButton>
   <TSA_ForceRaidDirection_PriorityModeButton>우선순위 방식</TSA_ForceRaidDirection_PriorityModeButton>
   <TSA_ForceRaidDirection_PriorityOrderHeader>방향 우선순위</TSA_ForceRaidDirection_PriorityOrderHeader>
-  <TSA_ForceRaidDirection_PriorityModeSummary>우선순위가 높은 방향부터 진입 구역 전체를 검사하고, 스폰 가능한 셀이 있는 첫 번째 방향을 사용합니다.</TSA_ForceRaidDirection_PriorityModeSummary>
+  <TSA_ForceRaidDirection_PriorityModeSummary>서로 겹치지 않는 8개 가장자리·모서리 구역을 우선순위대로 검사하고, 스폰 가능한 셀이 있는 첫 번째 구역을 사용합니다.</TSA_ForceRaidDirection_PriorityModeSummary>
   <TSA_ForceRaidDirection_PriorityMoveToFirst>최우선으로 이동</TSA_ForceRaidDirection_PriorityMoveToFirst>
   <TSA_ForceRaidDirection_PriorityMoveToLast>최후순위로 이동</TSA_ForceRaidDirection_PriorityMoveToLast>
   <TSA_ForceRaidDirection_PriorityDragHint>행을 선택한 뒤 손잡이를 끌어 순서를 바꿀 수 있습니다. 선택한 방향을 최우선 또는 최후순위로 바로 이동할 수도 있습니다.</TSA_ForceRaidDirection_PriorityDragHint>

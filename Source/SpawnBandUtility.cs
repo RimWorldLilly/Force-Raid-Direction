@@ -198,8 +198,10 @@ namespace TSA.ForceRaidDirection
 
                 visited[rawDirection] = true;
                 var direction = (EdgeDir)rawDirection;
-                var band = GetBandRect(map, direction, bandWidth);
-                if (TryFindSpawnCellInPriorityBand(map, band, out cell))
+                GetPriorityBandRectangles(map, direction, bandWidth, out var firstBand, out var secondBand);
+
+                if (TryFindSpawnCellInPriorityBand(map, firstBand, out cell)
+                    || (secondBand.Area > 0 && TryFindSpawnCellInPriorityBand(map, secondBand, out cell)))
                 {
                     chosen = direction;
                     return true;
@@ -208,6 +210,96 @@ namespace TSA.ForceRaidDirection
 
             cell = IntVec3.Invalid;
             return false;
+        }
+
+        // Priority mode always divides each edge into its center segment and
+        // the four corner sectors, even when the weighted mode keeps its legacy
+        // overlapping full-edge bands. Corner sectors are L-shaped and therefore
+        // consist of two rectangles; both arms must be checked.
+        private static void GetPriorityBandRectangles(
+            Map map, EdgeDir direction, int bandWidth,
+            out CellRect first, out CellRect second)
+        {
+            first = CellRect.Empty;
+            second = CellRect.Empty;
+            if (map == null)
+                return;
+
+            CellRect rect = CellRect.WholeMap(map);
+            if (rect.Area <= 0)
+                return;
+
+            int width = Mathf.Clamp(bandWidth, 1, Mathf.Max(rect.Width, rect.Height));
+            var settings = Mod_ForceRaidDirection.Settings;
+            float centerFraction = Mathf.Clamp01(settings?.SegmentCenterFraction ?? 0.5f);
+            float cornerFraction = Mathf.Clamp01((1f - centerFraction) * 0.5f);
+
+            int topHeight = Mathf.RoundToInt(rect.Height * cornerFraction);
+            int middleHeight = Mathf.RoundToInt(rect.Height * centerFraction);
+            int bottomHeight = rect.Height - topHeight - middleHeight;
+
+            int leftWidth = Mathf.RoundToInt(rect.Width * cornerFraction);
+            int middleWidth = Mathf.RoundToInt(rect.Width * centerFraction);
+            int rightWidth = rect.Width - leftWidth - middleWidth;
+
+            int bottomStart = rect.minZ;
+            int middleBottomStart = bottomStart + bottomHeight;
+            int middleTopEnd = middleBottomStart + middleHeight - 1;
+            int topStart = middleTopEnd + 1;
+
+            int leftStart = rect.minX;
+            int middleLeftStart = leftStart + leftWidth;
+            int middleRightEnd = middleLeftStart + middleWidth - 1;
+            int rightStart = middleRightEnd + 1;
+
+            switch (direction)
+            {
+                case EdgeDir.Left:
+                    first = new CellRect(rect.minX, middleBottomStart, width, middleHeight);
+                    return;
+                case EdgeDir.Right:
+                    first = new CellRect(rect.maxX - (width - 1), middleBottomStart, width, middleHeight);
+                    return;
+                case EdgeDir.Top:
+                    first = new CellRect(middleLeftStart, rect.maxZ - (width - 1), middleWidth, width);
+                    return;
+                case EdgeDir.Bottom:
+                    first = new CellRect(middleLeftStart, rect.minZ, middleWidth, width);
+                    return;
+
+                case EdgeDir.RightTop:
+                    {
+                        CellRect vertical = new CellRect(rect.maxX - (width - 1), topStart, width, Mathf.Max(1, topHeight));
+                        CellRect horizontal = new CellRect(rightStart, rect.maxZ - (width - 1), Mathf.Max(1, rightWidth), width);
+                        if (Rand.Bool) { first = vertical; second = horizontal; }
+                        else { first = horizontal; second = vertical; }
+                        return;
+                    }
+                case EdgeDir.RightBottom:
+                    {
+                        CellRect vertical = new CellRect(rect.maxX - (width - 1), bottomStart, width, Mathf.Max(1, bottomHeight));
+                        CellRect horizontal = new CellRect(rightStart, rect.minZ, Mathf.Max(1, rightWidth), width);
+                        if (Rand.Bool) { first = vertical; second = horizontal; }
+                        else { first = horizontal; second = vertical; }
+                        return;
+                    }
+                case EdgeDir.LeftTop:
+                    {
+                        CellRect vertical = new CellRect(rect.minX, topStart, width, Mathf.Max(1, topHeight));
+                        CellRect horizontal = new CellRect(leftStart, rect.maxZ - (width - 1), Mathf.Max(1, leftWidth), width);
+                        if (Rand.Bool) { first = vertical; second = horizontal; }
+                        else { first = horizontal; second = vertical; }
+                        return;
+                    }
+                case EdgeDir.LeftBottom:
+                    {
+                        CellRect vertical = new CellRect(rect.minX, bottomStart, width, Mathf.Max(1, bottomHeight));
+                        CellRect horizontal = new CellRect(leftStart, rect.minZ, Mathf.Max(1, leftWidth), width);
+                        if (Rand.Bool) { first = vertical; second = horizontal; }
+                        else { first = horizontal; second = vertical; }
+                        return;
+                    }
+            }
         }
 
         // Scan every cell so a narrow usable band is not skipped by random sampling.

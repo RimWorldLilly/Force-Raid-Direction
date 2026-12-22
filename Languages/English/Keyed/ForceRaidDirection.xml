@@ -62,7 +62,7 @@
   <TSA_ForceRaidDirection_WeightedModeButton>Probability method</TSA_ForceRaidDirection_WeightedModeButton>
   <TSA_ForceRaidDirection_PriorityModeButton>Priority method</TSA_ForceRaidDirection_PriorityModeButton>
   <TSA_ForceRaidDirection_PriorityOrderHeader>Direction priority order</TSA_ForceRaidDirection_PriorityOrderHeader>
-  <TSA_ForceRaidDirection_PriorityModeSummary>Checks directions from highest to lowest priority and uses the first entry area with a valid spawn cell.</TSA_ForceRaidDirection_PriorityModeSummary>
+  <TSA_ForceRaidDirection_PriorityModeSummary>Checks eight separate edge and corner sectors from highest to lowest priority and uses the first sector with a valid spawn cell.</TSA_ForceRaidDirection_PriorityModeSummary>
   <TSA_ForceRaidDirection_PriorityMoveToFirst>Move to top priority</TSA_ForceRaidDirection_PriorityMoveToFirst>
   <TSA_ForceRaidDirection_PriorityMoveToLast>Move to last priority</TSA_ForceRaidDirection_PriorityMoveToLast>
   <TSA_ForceRaidDirection_PriorityDragHint>Select a row, then drag its grip to reorder it. You can also move the selected direction directly to the first or last priority.</TSA_ForceRaidDirection_PriorityDragHint>

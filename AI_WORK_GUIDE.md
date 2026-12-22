@@ -40,7 +40,7 @@
 - 습격의 진입 방향을 좌·우·상·하 및 네 모서리의 8방향 가중치로 설정한다.
 - 선택 방식으로 기존 확률 가중치 방식 또는 8방향 우선순위 방식을 고를 수 있다. 새 설정이 없는 기존 설치는 확률 방식을 유지한다.
 - 우선순위 방식은 전역 8방향 목록을 드래그하거나 최우선/최후순위 이동 버튼으로 정렬하며, 모든 팩션에 공통 적용된다.
-- 우선순위 진입은 각 밴드를 전체 검사해 안개가 없는 Standable 셀을 우선 찾고, 없으면 Walkable 셀을 사용한다. 첫 번째 사용 가능 방향만 선택한다.
+- 우선순위 진입은 기존 확률 방식의 겹치는 가장자리 밴드를 재사용하지 않는다. 네 가장자리 중앙부와 네 모서리의 8개 비중첩 구역을 생성하며, 코너 구역은 두 개의 L자형 밴드 조각을 모두 검사한다. 각 구역에서 안개가 없는 Standable 셀을 우선 찾고, 없으면 Walkable 셀을 사용한다. 첫 번째 사용 가능 방향만 선택한다.
 - 기본 방향 가중치를 지정하고, 각 방향의 실제 정규화 비율을 UI에 표시한다.
 - 가장자리 중앙 구간과 모서리 구간의 분배 비율을 조정한다.
 - 선택된 가장자리/모서리 안쪽의 스폰 밴드 폭을 설정한다.
@@ -59,7 +59,7 @@
 - 전역 설정은 `ModSettings`에 저장된다. 기존 필드명과 기본값을 변경하면 기존 사용자 설정에 영향을 줄 수 있다.
 - `DirectionSelectionMode`는 0=확률, 1=우선순위다. 기본값은 0으로 유지해 기존 사용자의 가중치 설정을 보존한다. `DirectionPriorityOrder`는 `EdgeDir` 정수값 8개를 중복 없이 저장한다.
 - 확률 방식의 `Weight*` 및 팩션별 `FactionEdgeRule`은 우선순위 방식에서 사용하지 않는다. 우선순위 목록은 전역이며 일반 습격과 맨헌터에 공통 적용된다.
-- 일반 습격 우선순위 검색은 `SpawnBandUtility.TryPickPriorityBandCell`에서 각 밴드를 전수 검사한다. 모든 방향이 불가능하면 `spawnCenter`를 강제로 임의 가장자리로 설정하지 않고 바닐라 위치 결정에 맡긴다.
+- 일반 습격 우선순위 검색은 `SpawnBandUtility.TryPickPriorityBandCell`에서 비중첩 8방향 섹터를 전수 검사한다. 모서리의 두 밴드 조각을 모두 확인한다. 모든 방향이 불가능하면 `spawnCenter`를 강제로 임의 가장자리로 설정하지 않고 바닐라 위치 결정에 맡긴다.
 - 맨헌터 우선순위 검색은 `ManhunterEntryForcer.TryFindFirstPriorityDirection`에서 `RCellFinder` 검색을 순서대로 호출한다. 모든 우선순위 검색이 실패하면 원래 바닐라 검색으로 되돌아간다.
 - Harmony 패치는 `PatchAll(typeof(Mod_ForceRaidDirection).Assembly)`로 모드 어셈블리를 명시해 등록한다. 패치 대상 메서드와 시그니처는 RimWorld 1.7 기준으로 확인한다.
 - 일반 습격의 선택 스폰 중심은 `Patch_RaidEnemy_TryExecuteWorker`의 스레드별 임시 컨텍스트에 실행 중에만 저장된다. `PawnsArrivalModeWorker_EdgeWalkIn`과 `PawnsArrivalModeWorker_EdgeDrop`의 `TryResolveRaidSpawnCenter` 완료 후 Postfix가 이를 다시 적용한다. Prefix/Postfix/Finalizer의 컨텍스트 설정·정리 순서를 끊지 않는다.
