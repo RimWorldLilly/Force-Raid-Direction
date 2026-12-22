@@ -22,7 +22,7 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 $RimWorldAppId = '294100'
-$AllowFolders = @('About', 'Assemblies')
+$AllowFolders = @('About', 'Assemblies', 'Languages')
 $RequiredAssemblies = @('ForceRaidDirection.dll')
 
 $RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
@@ -67,6 +67,7 @@ function Stage-Content {
     Clear-Stage
     Copy-TreeOptional 'About'
     Copy-TreeOptional 'Assemblies'
+    Copy-TreeOptional 'Languages'
 }
 
 function Assert-Stage {
@@ -75,7 +76,7 @@ function Assert-Stage {
     if ($extra.Count -gt 0) {
         throw "Stage content has unexpected top-level entries: $($extra -join ', ')"
     }
-    foreach ($need in @('About', 'Assemblies')) {
+    foreach ($need in @('About', 'Assemblies', 'Languages')) {
         if ($need -notin $actual) { throw "Stage content missing: $need" }
     }
 
@@ -87,6 +88,15 @@ function Assert-Stage {
     }
     if (-not (Test-Path -LiteralPath (Join-Path $ContentDir 'About\Preview.png'))) {
         throw 'Staged About/Preview.png is missing.'
+    }
+
+    foreach ($translation in @(
+        'Languages\English\Keyed\ForceRaidDirection.xml',
+        'Languages\Korean\Keyed\ForceRaidDirection.xml'
+    )) {
+        if (-not (Test-Path -LiteralPath (Join-Path $ContentDir $translation))) {
+            throw "Staged translation is missing: $translation"
+        }
     }
 }
 
