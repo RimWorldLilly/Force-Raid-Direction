@@ -88,5 +88,6 @@
 - 기능을 추가하거나 제거하면 README, About 설명 및 이 문서를 실제 구현에 맞게 함께 갱신한다.
 - 모든 커밋에서 `CHANGELOG.txt`를 갱신한다.
 - 버전 및 누적 커밋 수 규칙은 베이스 README.MD를 따른다.
-- Workshop 업로드 스크립트는 `About`와 `Assemblies`만 스테이징한다. 개발 문서와 소스는 업로드 대상이 아니다.
+- Workshop 업로드 스크립트는 `About`, `Assemblies`, `Languages`를 스테이징한다. 개발 문서와 소스는 업로드 대상이 아니다.
+- `tools/Publish-SteamWorkshop.ps1`은 영어·한국어 번역 XML이 스테이징에 포함됐는지도 확인한다.
 - `tools/Publish-SteamWorkshop.ps1`의 업로드 동작은 사용자가 명시적으로 요청한 경우에만 실행한다.
