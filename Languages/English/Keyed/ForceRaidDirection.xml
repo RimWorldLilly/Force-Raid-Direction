@@ -23,10 +23,10 @@
   <TSA_ForceRaidDirection_TooltipWeightCorner>Default weight for the selected corner band or corner segment.</TSA_ForceRaidDirection_TooltipWeightCorner>
   <TSA_ForceRaidDirection_ZeroWeightsWarning>At least one direction must have a Weight &gt; 0.</TSA_ForceRaidDirection_ZeroWeightsWarning>
   <TSA_ForceRaidDirection_DistributeEqually8>Distribute equally (8-dir)</TSA_ForceRaidDirection_DistributeEqually8>
-  <TSA_ForceRaidDirection_CenterSpanTooltip>Percentage assigned to the center portions of the four edges. The remaining percentage is divided equally between the two corner portions.\nExample: 50% means the middle half of each edge is assigned to its cardinal direction, while each corner receives 25%.</TSA_ForceRaidDirection_CenterSpanTooltip>
+  <TSA_ForceRaidDirection_CenterSpanTooltip>Percentage assigned to the center portions of the four edges. The remaining percentage is divided equally between the two corner portions.&#10;Example: 50% means the middle half of each edge is assigned to its cardinal direction, while each corner receives 25%.</TSA_ForceRaidDirection_CenterSpanTooltip>
   <TSA_ForceRaidDirection_CenterSpanLabel>Center span:</TSA_ForceRaidDirection_CenterSpanLabel>
   <TSA_ForceRaidDirection_CenterSpanSuffix>(corners take the rest equally)</TSA_ForceRaidDirection_CenterSpanSuffix>
-  <TSA_ForceRaidDirection_BandWidthTooltip>How far inward from the chosen side or corner raids may spawn.\n2 = close to the map edge; 24 = farther inward.\nDefault: 8 tiles. Range: 2–24.</TSA_ForceRaidDirection_BandWidthTooltip>
+  <TSA_ForceRaidDirection_BandWidthTooltip>How far inward from the chosen side or corner raids may spawn.&#10;2 = close to the map edge; 24 = farther inward.&#10;Default: 8 tiles. Range: 2–24.</TSA_ForceRaidDirection_BandWidthTooltip>
   <TSA_ForceRaidDirection_BandWidthLabel>Band width (tiles):</TSA_ForceRaidDirection_BandWidthLabel>
   <TSA_ForceRaidDirection_ToggleCenterDrop>Convert center-drop raids to edge/corner drop pods</TSA_ForceRaidDirection_ToggleCenterDrop>
   <TSA_ForceRaidDirection_TooltipCenterDrop>Pods that would normally land in the center are instead sent to a selected edge or corner based on the direction weights.</TSA_ForceRaidDirection_TooltipCenterDrop>
@@ -47,10 +47,10 @@
   <TSA_ForceRaidDirection_DistributeEquallyTooltip>Sets all 8 directional weights to the same value (50).</TSA_ForceRaidDirection_DistributeEquallyTooltip>
   <TSA_ForceRaidDirection_DisableAllButton>Disable all</TSA_ForceRaidDirection_DisableAllButton>
   <TSA_ForceRaidDirection_EnableAllButton>Enable all</TSA_ForceRaidDirection_EnableAllButton>
-  <TSA_ForceRaidDirection_ConfirmDisableAll>Disable all faction rules?\n\nAre you sure?</TSA_ForceRaidDirection_ConfirmDisableAll>
-  <TSA_ForceRaidDirection_ConfirmEnableAll>Enable all faction rules?\n\nAre you sure?</TSA_ForceRaidDirection_ConfirmEnableAll>
+  <TSA_ForceRaidDirection_ConfirmDisableAll>Disable all faction rules?&#10;&#10;Are you sure?</TSA_ForceRaidDirection_ConfirmDisableAll>
+  <TSA_ForceRaidDirection_ConfirmEnableAll>Enable all faction rules?&#10;&#10;Are you sure?</TSA_ForceRaidDirection_ConfirmEnableAll>
   <TSA_ForceRaidDirection_FromVillageAllButton>From village for all (8-dir)</TSA_ForceRaidDirection_FromVillageAllButton>
-  <TSA_ForceRaidDirection_ConfirmFromVillageAll>Derive 8-directional weights from the nearest settlement for all factions?\n\nAre you sure?</TSA_ForceRaidDirection_ConfirmFromVillageAll>
+  <TSA_ForceRaidDirection_ConfirmFromVillageAll>Derive 8-directional weights from the nearest settlement for all factions?&#10;&#10;Are you sure?</TSA_ForceRaidDirection_ConfirmFromVillageAll>
   <TSA_ForceRaidDirection_FromVillageAllTooltip>Derives 8-directional weights from the nearest settlement for each faction.</TSA_ForceRaidDirection_FromVillageAllTooltip>
   <TSA_ForceRaidDirection_CloseButton>Close</TSA_ForceRaidDirection_CloseButton>
   <TSA_ForceRaidDirection_HeaderFaction>Faction</TSA_ForceRaidDirection_HeaderFaction>
