@@ -23,10 +23,10 @@
   <TSA_ForceRaidDirection_TooltipWeightCorner>선택한 모서리 구역 또는 분할된 모서리 구간의 기본 가중치입니다.</TSA_ForceRaidDirection_TooltipWeightCorner>
   <TSA_ForceRaidDirection_ZeroWeightsWarning>최소 한 방향의 가중치는 0보다 커야 합니다.</TSA_ForceRaidDirection_ZeroWeightsWarning>
   <TSA_ForceRaidDirection_DistributeEqually8>8방향 균등 분배</TSA_ForceRaidDirection_DistributeEqually8>
-  <TSA_ForceRaidDirection_CenterSpanTooltip>네 가장자리에서 중앙 구간에 배분할 비율입니다. 남은 비율은 양쪽 모서리 구간에 절반씩 배분됩니다.\n예: 50%로 설정하면 각 가장자리 중앙 절반은 해당 방향에 배분되고, 양쪽 모서리는 각각 25%를 차지합니다.</TSA_ForceRaidDirection_CenterSpanTooltip>
+  <TSA_ForceRaidDirection_CenterSpanTooltip>네 가장자리에서 중앙 구간에 배분할 비율입니다. 남은 비율은 양쪽 모서리 구간에 절반씩 배분됩니다.&#10;예: 50%로 설정하면 각 가장자리 중앙 절반은 해당 방향에 배분되고, 양쪽 모서리는 각각 25%를 차지합니다.</TSA_ForceRaidDirection_CenterSpanTooltip>
   <TSA_ForceRaidDirection_CenterSpanLabel>중앙 구간:</TSA_ForceRaidDirection_CenterSpanLabel>
   <TSA_ForceRaidDirection_CenterSpanSuffix>(나머지는 양쪽 모서리에 동일 분배)</TSA_ForceRaidDirection_CenterSpanSuffix>
-  <TSA_ForceRaidDirection_BandWidthTooltip>선택한 가장자리 또는 모서리에서 맵 안쪽으로 얼마나 떨어진 곳까지 습격이 진입할 수 있는지 정합니다.\n2 = 맵 가장자리에 가까움, 24 = 더 안쪽까지 허용\n기본값: 8칸. 범위: 2~24칸.</TSA_ForceRaidDirection_BandWidthTooltip>
+  <TSA_ForceRaidDirection_BandWidthTooltip>선택한 가장자리 또는 모서리에서 맵 안쪽으로 얼마나 떨어진 곳까지 습격이 진입할 수 있는지 정합니다.&#10;2 = 맵 가장자리에 가까움, 24 = 더 안쪽까지 허용&#10;기본값: 8칸. 범위: 2~24칸.</TSA_ForceRaidDirection_BandWidthTooltip>
   <TSA_ForceRaidDirection_BandWidthLabel>진입 폭 (칸):</TSA_ForceRaidDirection_BandWidthLabel>
   <TSA_ForceRaidDirection_ToggleCenterDrop>중앙 드롭 습격을 가장자리/모서리 드롭으로 변경</TSA_ForceRaidDirection_ToggleCenterDrop>
   <TSA_ForceRaidDirection_TooltipCenterDrop>원래 맵 중앙에 도착하는 드롭 포드를 방향 가중치에 따라 선택된 가장자리 또는 모서리로 변경합니다.</TSA_ForceRaidDirection_TooltipCenterDrop>
@@ -47,10 +47,10 @@
   <TSA_ForceRaidDirection_DistributeEquallyTooltip>8개 방향의 가중치를 모두 같은 값(50)으로 설정합니다.</TSA_ForceRaidDirection_DistributeEquallyTooltip>
   <TSA_ForceRaidDirection_DisableAllButton>모두 비활성화</TSA_ForceRaidDirection_DisableAllButton>
   <TSA_ForceRaidDirection_EnableAllButton>모두 활성화</TSA_ForceRaidDirection_EnableAllButton>
-  <TSA_ForceRaidDirection_ConfirmDisableAll>모든 팩션별 규칙을 비활성화할까요?\n\n계속하시겠습니까?</TSA_ForceRaidDirection_ConfirmDisableAll>
-  <TSA_ForceRaidDirection_ConfirmEnableAll>모든 팩션별 규칙을 활성화할까요?\n\n계속하시겠습니까?</TSA_ForceRaidDirection_ConfirmEnableAll>
+  <TSA_ForceRaidDirection_ConfirmDisableAll>모든 팩션별 규칙을 비활성화할까요?&#10;&#10;계속하시겠습니까?</TSA_ForceRaidDirection_ConfirmDisableAll>
+  <TSA_ForceRaidDirection_ConfirmEnableAll>모든 팩션별 규칙을 활성화할까요?&#10;&#10;계속하시겠습니까?</TSA_ForceRaidDirection_ConfirmEnableAll>
   <TSA_ForceRaidDirection_FromVillageAllButton>모든 팩션의 정착지 방향 일괄 적용</TSA_ForceRaidDirection_FromVillageAllButton>
-  <TSA_ForceRaidDirection_ConfirmFromVillageAll>모든 팩션에 가장 가까운 정착지 방향을 기준으로 8방향 가중치를 설정할까요?\n\n계속하시겠습니까?</TSA_ForceRaidDirection_ConfirmFromVillageAll>
+  <TSA_ForceRaidDirection_ConfirmFromVillageAll>모든 팩션에 가장 가까운 정착지 방향을 기준으로 8방향 가중치를 설정할까요?&#10;&#10;계속하시겠습니까?</TSA_ForceRaidDirection_ConfirmFromVillageAll>
   <TSA_ForceRaidDirection_FromVillageAllTooltip>각 팩션에서 가장 가까운 정착지 방향을 기준으로 8방향 가중치를 계산합니다.</TSA_ForceRaidDirection_FromVillageAllTooltip>
   <TSA_ForceRaidDirection_CloseButton>닫기</TSA_ForceRaidDirection_CloseButton>
   <TSA_ForceRaidDirection_HeaderFaction>팩션</TSA_ForceRaidDirection_HeaderFaction>
