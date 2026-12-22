@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TSA_ForceRaidDirection_SettingsCategory>습격 진입 방향</TSA_ForceRaidDirection_SettingsCategory>
+  <TSA_ForceRaidDirection_SettingsNotInitialized>설정이 초기화되지 않았습니다.</TSA_ForceRaidDirection_SettingsNotInitialized>
+  <TSA_ForceRaidDirection_FactionRulesConfigureHint>별도 창에서 팩션별 규칙을 설정할 수 있습니다:</TSA_ForceRaidDirection_FactionRulesConfigureHint>
+  <TSA_ForceRaidDirection_FactionRulesAvailableHint>팩션별 규칙은 게임을 불러온 상태에서 사용할 수 있습니다.</TSA_ForceRaidDirection_FactionRulesAvailableHint>
+  <TSA_ForceRaidDirection_OpenAdvancedRules>고급 규칙 열기…</TSA_ForceRaidDirection_OpenAdvancedRules>
+  <TSA_ForceRaidDirection_OpenSaveForFactionRules>팩션별 규칙을 편집하려면 게임을 불러오세요.</TSA_ForceRaidDirection_OpenSaveForFactionRules>
+  <TSA_ForceRaidDirection_RestoreDefaults>기본값 복원</TSA_ForceRaidDirection_RestoreDefaults>
+  <TSA_ForceRaidDirection_DefaultWeightsHeader>기본 진입 방향 가중치 (활성화된 팩션별 규칙이 없을 때 사용):</TSA_ForceRaidDirection_DefaultWeightsHeader>
+  <TSA_ForceRaidDirection_DirectionTop>↑ 위쪽</TSA_ForceRaidDirection_DirectionTop>
+  <TSA_ForceRaidDirection_DirectionBottom>↓ 아래쪽</TSA_ForceRaidDirection_DirectionBottom>
+  <TSA_ForceRaidDirection_DirectionRight>→ 오른쪽</TSA_ForceRaidDirection_DirectionRight>
+  <TSA_ForceRaidDirection_DirectionLeft>← 왼쪽</TSA_ForceRaidDirection_DirectionLeft>
+  <TSA_ForceRaidDirection_DirectionRightTop>↗ 오른쪽 위</TSA_ForceRaidDirection_DirectionRightTop>
+  <TSA_ForceRaidDirection_DirectionLeftTop>↖ 왼쪽 위</TSA_ForceRaidDirection_DirectionLeftTop>
+  <TSA_ForceRaidDirection_DirectionRightBottom>↘ 오른쪽 아래</TSA_ForceRaidDirection_DirectionRightBottom>
+  <TSA_ForceRaidDirection_DirectionLeftBottom>↙ 왼쪽 아래</TSA_ForceRaidDirection_DirectionLeftBottom>
+  <TSA_ForceRaidDirection_TooltipWeightTop>사용 가능한 진입 위치를 검사하기 전, 위쪽 가장자리의 기본 가중치입니다.</TSA_ForceRaidDirection_TooltipWeightTop>
+  <TSA_ForceRaidDirection_TooltipWeightBottom>사용 가능한 진입 위치를 검사하기 전, 아래쪽 가장자리의 기본 가중치입니다.</TSA_ForceRaidDirection_TooltipWeightBottom>
+  <TSA_ForceRaidDirection_TooltipWeightRight>사용 가능한 진입 위치를 검사하기 전, 오른쪽 가장자리의 기본 가중치입니다.</TSA_ForceRaidDirection_TooltipWeightRight>
+  <TSA_ForceRaidDirection_TooltipWeightLeft>사용 가능한 진입 위치를 검사하기 전, 왼쪽 가장자리의 기본 가중치입니다.</TSA_ForceRaidDirection_TooltipWeightLeft>
+  <TSA_ForceRaidDirection_TooltipWeightCorner>선택한 모서리 구역 또는 분할된 모서리 구간의 기본 가중치입니다.</TSA_ForceRaidDirection_TooltipWeightCorner>
+  <TSA_ForceRaidDirection_ZeroWeightsWarning>최소 한 방향의 가중치는 0보다 커야 합니다.</TSA_ForceRaidDirection_ZeroWeightsWarning>
+  <TSA_ForceRaidDirection_DistributeEqually8>8방향 균등 분배</TSA_ForceRaidDirection_DistributeEqually8>
+  <TSA_ForceRaidDirection_CenterSpanTooltip>네 가장자리에서 중앙 구간에 배분할 비율입니다. 남은 비율은 양쪽 모서리 구간에 절반씩 배분됩니다.\n예: 50%로 설정하면 각 가장자리 중앙 절반은 해당 방향에 배분되고, 양쪽 모서리는 각각 25%를 차지합니다.</TSA_ForceRaidDirection_CenterSpanTooltip>
+  <TSA_ForceRaidDirection_CenterSpanLabel>중앙 구간:</TSA_ForceRaidDirection_CenterSpanLabel>
+  <TSA_ForceRaidDirection_CenterSpanSuffix>(나머지는 양쪽 모서리에 동일 분배)</TSA_ForceRaidDirection_CenterSpanSuffix>
+  <TSA_ForceRaidDirection_BandWidthTooltip>선택한 가장자리 또는 모서리에서 맵 안쪽으로 얼마나 떨어진 곳까지 습격이 진입할 수 있는지 정합니다.\n2 = 맵 가장자리에 가까움, 24 = 더 안쪽까지 허용\n기본값: 8칸. 범위: 2~24칸.</TSA_ForceRaidDirection_BandWidthTooltip>
+  <TSA_ForceRaidDirection_BandWidthLabel>진입 폭 (칸):</TSA_ForceRaidDirection_BandWidthLabel>
+  <TSA_ForceRaidDirection_ToggleCenterDrop>중앙 드롭 습격을 가장자리/모서리 드롭으로 변경</TSA_ForceRaidDirection_ToggleCenterDrop>
+  <TSA_ForceRaidDirection_TooltipCenterDrop>원래 맵 중앙에 도착하는 드롭 포드를 방향 가중치에 따라 선택된 가장자리 또는 모서리로 변경합니다.</TSA_ForceRaidDirection_TooltipCenterDrop>
+  <TSA_ForceRaidDirection_ToggleMultiSide>여러 방향 진입을 한 방향으로 통일</TSA_ForceRaidDirection_ToggleMultiSide>
+  <TSA_ForceRaidDirection_TooltipMultiSide>게임이 여러 가장자리에서 동시에 진입하도록 선택한 습격을 설정된 가중치에 따라 한 방향으로 모읍니다.</TSA_ForceRaidDirection_TooltipMultiSide>
+  <TSA_ForceRaidDirection_ToggleStageAttack>'대기 후 공격' 습격을 '즉시 공격'으로 변경</TSA_ForceRaidDirection_ToggleStageAttack>
+  <TSA_ForceRaidDirection_TooltipStageAttack>활성화하면 대기 후 공격하는 습격을 즉시 공격 방식으로 변경합니다. 팩션이 회피 그리드 AI를 지원하면 Smart 전략을 사용할 수 있습니다. 전략이 지정되지 않은 습격은 바닐라 게임의 선택에 맡깁니다.</TSA_ForceRaidDirection_TooltipStageAttack>
+  <TSA_ForceRaidDirection_ToggleManhunter>맨헌터 무리에도 적용</TSA_ForceRaidDirection_ToggleManhunter>
+  <TSA_ForceRaidDirection_TooltipManhunter>활성화하면 맨헌터 동물 무리에도 동일한 진입 방향 제어를 적용합니다.</TSA_ForceRaidDirection_TooltipManhunter>
+  <TSA_ForceRaidDirection_ToggleDebugLogging>디버그 로그 사용</TSA_ForceRaidDirection_ToggleDebugLogging>
+  <TSA_ForceRaidDirection_TooltipDebugLogging>도착 방식과 공격 전략, 진입 구역 유효성, 정규화된 가중치, 선택 방향 및 스폰 중심을 로그에 기록합니다.</TSA_ForceRaidDirection_TooltipDebugLogging>
+  <TSA_ForceRaidDirection_AdvancedRulesTitle>팩션별 고급 규칙</TSA_ForceRaidDirection_AdvancedRulesTitle>
+  <TSA_ForceRaidDirection_StatusEnabled>활성화됨</TSA_ForceRaidDirection_StatusEnabled>
+  <TSA_ForceRaidDirection_StatusDisabled>비활성화됨</TSA_ForceRaidDirection_StatusDisabled>
+  <TSA_ForceRaidDirection_FromVillageButton>정착지 방향 적용</TSA_ForceRaidDirection_FromVillageButton>
+  <TSA_ForceRaidDirection_FromVillageTooltip>가장 가까운 해당 팩션 정착지의 방향을 계산해 8방향 가중치로 설정합니다. 주변 방향에도 가중치를 나누어 부드럽게 분배합니다.</TSA_ForceRaidDirection_FromVillageTooltip>
+  <TSA_ForceRaidDirection_DistributeEquallyButton>균등 분배</TSA_ForceRaidDirection_DistributeEquallyButton>
+  <TSA_ForceRaidDirection_DistributeEquallyTooltip>8개 방향의 가중치를 모두 같은 값(50)으로 설정합니다.</TSA_ForceRaidDirection_DistributeEquallyTooltip>
+  <TSA_ForceRaidDirection_DisableAllButton>모두 비활성화</TSA_ForceRaidDirection_DisableAllButton>
+  <TSA_ForceRaidDirection_EnableAllButton>모두 활성화</TSA_ForceRaidDirection_EnableAllButton>
+  <TSA_ForceRaidDirection_ConfirmDisableAll>모든 팩션별 규칙을 비활성화할까요?\n\n계속하시겠습니까?</TSA_ForceRaidDirection_ConfirmDisableAll>
+  <TSA_ForceRaidDirection_ConfirmEnableAll>모든 팩션별 규칙을 활성화할까요?\n\n계속하시겠습니까?</TSA_ForceRaidDirection_ConfirmEnableAll>
+  <TSA_ForceRaidDirection_FromVillageAllButton>모든 팩션의 정착지 방향 일괄 적용</TSA_ForceRaidDirection_FromVillageAllButton>
+  <TSA_ForceRaidDirection_ConfirmFromVillageAll>모든 팩션에 가장 가까운 정착지 방향을 기준으로 8방향 가중치를 설정할까요?\n\n계속하시겠습니까?</TSA_ForceRaidDirection_ConfirmFromVillageAll>
+  <TSA_ForceRaidDirection_FromVillageAllTooltip>각 팩션에서 가장 가까운 정착지 방향을 기준으로 8방향 가중치를 계산합니다.</TSA_ForceRaidDirection_FromVillageAllTooltip>
+  <TSA_ForceRaidDirection_CloseButton>닫기</TSA_ForceRaidDirection_CloseButton>
+  <TSA_ForceRaidDirection_HeaderFaction>팩션</TSA_ForceRaidDirection_HeaderFaction>
+  <TSA_ForceRaidDirection_HeaderEnabled>활성화?</TSA_ForceRaidDirection_HeaderEnabled>
+  <TSA_ForceRaidDirection_HeaderFromVillage>정착지 방향</TSA_ForceRaidDirection_HeaderFromVillage>
+  <TSA_ForceRaidDirection_HeaderDistributeEqually>균등 분배</TSA_ForceRaidDirection_HeaderDistributeEqually>
+  <TSA_ForceRaidDirection_NoCurrentMap>현재 맵을 찾을 수 없습니다.</TSA_ForceRaidDirection_NoCurrentMap>
+</LanguageData>
