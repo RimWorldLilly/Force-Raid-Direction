@@ -43,9 +43,7 @@ namespace TSA.ForceRaidDirection
             {
                 Widgets.Label(row.LeftPart(0.65f),
                     inGame
-                        ? (Settings.UsePriorityMode
-                            ? "TSA_ForceRaidDirection_PriorityFactionRulesHint".Translate().ToString()
-                            : "TSA_ForceRaidDirection_FactionRulesConfigureHint".Translate().ToString())
+                        ? "TSA_ForceRaidDirection_FactionRulesMethodHint".Translate().ToString()
                         : "TSA_ForceRaidDirection_FactionRulesAvailableHint".Translate().ToString());
             }
 

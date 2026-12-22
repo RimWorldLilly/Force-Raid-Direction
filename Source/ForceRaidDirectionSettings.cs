@@ -152,36 +152,73 @@ namespace TSA.ForceRaidDirection
         /// <summary>
         /// Returns effective weights for a faction (if a rule exists and is enabled), otherwise global defaults.
         /// </summary>
+        private FactionEdgeRule? GetEnabledFactionRule(Faction? faction)
+        {
+            if (faction == null || RulesByFactionId == null)
+                return null;
+
+            string key = faction.GetUniqueLoadID();
+            if (string.IsNullOrEmpty(key)
+                || !RulesByFactionId.TryGetValue(key, out var rule)
+                || rule == null
+                || !rule.Enabled)
+                return null;
+
+            return rule;
+        }
+
+        public bool UsePriorityModeFor(Faction? faction)
+        {
+            var rule = GetEnabledFactionRule(faction);
+            if (rule != null && rule.SelectionMode != FactionEdgeRule.InheritGlobalSelectionMode)
+                return rule.SelectionMode == FactionEdgeRule.PrioritySelectionMode;
+            return UsePriorityMode;
+        }
+
+        public IList<int> GetPriorityOrderFor(Faction? faction)
+        {
+            var rule = GetEnabledFactionRule(faction);
+            if (rule != null && rule.SelectionMode == FactionEdgeRule.PrioritySelectionMode)
+            {
+                rule.EnsurePriorityOrder(DirectionPriorityOrder);
+                return rule.DirectionPriorityOrder;
+            }
+
+            NormalizePriorityOrder();
+            return DirectionPriorityOrder;
+        }
+
         public void GetWeightsFor(Faction? faction,
             out int left, out int right, out int top, out int bottom,
             out int leftTop, out int rightTop, out int leftBottom, out int rightBottom)
         {
-            if (faction != null)
+            var rule = GetEnabledFactionRule(faction);
+            if (rule != null &&
+                (rule.SelectionMode == FactionEdgeRule.WeightedSelectionMode ||
+                 (rule.SelectionMode == FactionEdgeRule.InheritGlobalSelectionMode && !UsePriorityMode)))
             {
-                string key = faction.GetUniqueLoadID();
-                if (!string.IsNullOrEmpty(key)
-                    && RulesByFactionId != null
-                    && RulesByFactionId.TryGetValue(key, out var rule)
-                    && rule != null
-                    && rule.Enabled)
-                {
-                    rule.EnsureAnyPositive();
-                    left = rule.Left; right = rule.Right; top = rule.Top; bottom = rule.Bottom;
-                    leftTop = rule.LeftTop; rightTop = rule.RightTop; leftBottom = rule.LeftBottom; rightBottom = rule.RightBottom;
-                    return;
-                }
+                rule.EnsureAnyPositive();
+                left = rule.Left; right = rule.Right; top = rule.Top; bottom = rule.Bottom;
+                leftTop = rule.LeftTop; rightTop = rule.RightTop; leftBottom = rule.LeftBottom; rightBottom = rule.RightBottom;
+                return;
             }
 
             left = WeightLeft; right = WeightRight; top = WeightTop; bottom = WeightBottom;
             leftTop = WeightLeftTop; rightTop = WeightRightTop; leftBottom = WeightLeftBottom; rightBottom = WeightRightBottom;
-
             if (left + right + top + bottom + leftTop + rightTop + leftBottom + rightBottom == 0)
-                left = 1; // prevent degenerate zero-sum
+                left = 1;
         }
     }
 
     public class FactionEdgeRule : IExposable
     {
+        public const int InheritGlobalSelectionMode = -1;
+        public const int WeightedSelectionMode = 0;
+        public const int PrioritySelectionMode = 1;
+
+        public int SelectionMode = InheritGlobalSelectionMode;
+        public List<int> DirectionPriorityOrder = new List<int>();
+
         public int Left;
         public int Right;
         public int Top;
@@ -208,8 +245,40 @@ namespace TSA.ForceRaidDirection
                 Left = 1;
         }
 
+        public void EnsurePriorityOrder(IList<int> fallbackOrder)
+        {
+            var normalized = new List<int>(8);
+            if (DirectionPriorityOrder != null)
+            {
+                foreach (int direction in DirectionPriorityOrder)
+                    if (direction >= 0 && direction < 8 && !normalized.Contains(direction))
+                        normalized.Add(direction);
+            }
+
+            if (fallbackOrder != null)
+            {
+                foreach (int direction in fallbackOrder)
+                    if (direction >= 0 && direction < 8 && !normalized.Contains(direction))
+                        normalized.Add(direction);
+            }
+
+            foreach (int direction in ForceRaidDirectionSettings.CreateDefaultPriorityOrder())
+                if (!normalized.Contains(direction))
+                    normalized.Add(direction);
+
+            DirectionPriorityOrder = normalized;
+        }
+
         public void ExposeData()
         {
+            Scribe_Values.Look(ref SelectionMode, nameof(SelectionMode), InheritGlobalSelectionMode);
+            Scribe_Collections.Look(ref DirectionPriorityOrder, nameof(DirectionPriorityOrder), LookMode.Value);
+            if (DirectionPriorityOrder == null)
+                DirectionPriorityOrder = new List<int>();
+
+            SelectionMode = Mathf.Clamp(SelectionMode, InheritGlobalSelectionMode, PrioritySelectionMode);
+            if (DirectionPriorityOrder.Count > 0)
+                EnsurePriorityOrder(ForceRaidDirectionSettings.CreateDefaultPriorityOrder());
             Scribe_Values.Look(ref Left, nameof(Left), 100);
             Scribe_Values.Look(ref Right, nameof(Right), 0);
             Scribe_Values.Look(ref Top, nameof(Top), 0);

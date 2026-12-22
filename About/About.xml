@@ -84,6 +84,11 @@ Harmony가 필요합니다. 모드 목록에서 Harmony를 이 모드보다 먼�
 
 이 모드는 Likewise가 제작한 원작 Force Raid Direction을 기반으로 합니다. 원작자의 저작자 표시와 위 출처 링크를 유지합니다. 원작의 코드 및 리소스를 수정하거나 재배포할 때는 원작 라이선스의 저작자 표시 및 비상업적 이용 조건을 준수해야 합니다.
 
-Source code: https://github.com/RimWorldLilly/Force-Raid-Direction</description>
-  <modVersion IgnoreIfNoMatchingField="True">1.2.40</modVersion>
+Source code: https://github.com/RimWorldLilly/Force-Raid-Direction
+English: Controls hostile raid entry edges and corners in RimWorld 1.7 using weighted probability or ordered eight-direction priority. Each faction can inherit the global method or override it with its own weights or priority order. Manhunter packs use global settings.
+
+[한국어 상세 설명서](https://github.com/RimWorldLilly/Force-Raid-Direction/blob/master/README.ko.md)
+[English documentation](https://github.com/RimWorldLilly/Force-Raid-Direction/blob/master/README.en.md)
+</description>
+  <modVersion IgnoreIfNoMatchingField="True">1.3.41</modVersion>
 </ModMetaData>

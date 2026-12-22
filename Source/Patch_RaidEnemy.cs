@@ -143,10 +143,11 @@ namespace TSA.ForceRaidDirection
             wl = wr = wt = wb = wlt = wrt = wlb = wrb = 0;
 
             int band = s.EdgeBandWidth > 0 ? s.EdgeBandWidth : 12;
-            if (s.UsePriorityMode)
+            bool usePriorityMode = s.UsePriorityModeFor(faction);
+            if (usePriorityMode)
             {
-                s.NormalizePriorityOrder();
-                if (SpawnBandUtility.TryPickPriorityBandCell(map, s.DirectionPriorityOrder, band, out chosen, out var priorityCell)
+                var priorityOrder = s.GetPriorityOrderFor(faction);
+                if (SpawnBandUtility.TryPickPriorityBandCell(map, priorityOrder, band, out chosen, out var priorityCell)
                     && priorityCell.IsValid)
                 {
                     center = priorityCell;
@@ -233,8 +234,9 @@ namespace TSA.ForceRaidDirection
                     string facName = parms.faction != null
                         ? $"{parms.faction.Name} ({parms.faction.def?.defName})"
                         : "no faction";
+                    string methodName = s.UsePriorityModeFor(parms.faction) ? "Priority" : "Weighted";
                     SpawnEdgeUtility.LogDebug(
-                        $"Dir chosen: {chosen}; spawnCenter={parms.spawnCenter} rot={parms.spawnRotation.AsInt}; " +
+                        $"[{methodName}] Dir chosen: {chosen}; spawnCenter={parms.spawnCenter} rot={parms.spawnRotation.AsInt}; " +
                         $"weights L={wl} R={wr} T={wt} B={wb} LT={wlt} RT={wrt} LB={wlb} RB={wrb} band={s.EdgeBandWidth}; faction={facName}");
                 }
             }
@@ -243,8 +245,8 @@ namespace TSA.ForceRaidDirection
                 string facName = parms.faction != null
                     ? $"{parms.faction.Name} ({parms.faction.def?.defName})"
                     : "no faction";
-                string reason = s.UsePriorityMode
-                    ? "[Priority] No configured direction had a usable entry cell; vanilla spawn resolution will handle the raid."
+                string reason = s.UsePriorityModeFor(parms.faction)
+                    ? "[Priority] No configured faction/global direction had a usable entry cell; vanilla spawn resolution will handle the raid."
                     : $"Dir chosen: {chosen}; no valid cell found (arrivalMode will handle).";
                 SpawnEdgeUtility.LogDebug(
                     $"{reason} weights L={wl} R={wr} T={wt} B={wb} LT={wlt} RT={wrt} LB={wlb} RB={wrb} band={s.EdgeBandWidth}; faction={facName}");

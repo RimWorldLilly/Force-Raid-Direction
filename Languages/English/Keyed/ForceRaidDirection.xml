@@ -67,4 +67,10 @@
   <TSA_ForceRaidDirection_PriorityMoveToLast>Move to last priority</TSA_ForceRaidDirection_PriorityMoveToLast>
   <TSA_ForceRaidDirection_PriorityDragHint>Select a row, then drag its grip to reorder it. You can also move the selected direction directly to the first or last priority.</TSA_ForceRaidDirection_PriorityDragHint>
   <TSA_ForceRaidDirection_PriorityFactionRulesHint>Faction-specific weights are used only in Probability mode. Priority mode uses the same direction order for all factions.</TSA_ForceRaidDirection_PriorityFactionRulesHint>
+  <TSA_ForceRaidDirection_FactionRulesMethodHint>Each faction can inherit the global method or override it with its own probability weights or priority order.</TSA_ForceRaidDirection_FactionRulesMethodHint>
+  <TSA_ForceRaidDirection_FactionSelectionMethod>Faction selection method</TSA_ForceRaidDirection_FactionSelectionMethod>
+  <TSA_ForceRaidDirection_FactionInheritGlobal>Use global</TSA_ForceRaidDirection_FactionInheritGlobal>
+  <TSA_ForceRaidDirection_FactionWeighted>Probability</TSA_ForceRaidDirection_FactionWeighted>
+  <TSA_ForceRaidDirection_FactionPriority>Priority</TSA_ForceRaidDirection_FactionPriority>
+  <TSA_ForceRaidDirection_FactionUsesGlobalPriority>This faction follows the global priority order. Choose Priority above to edit a separate order for this faction.</TSA_ForceRaidDirection_FactionUsesGlobalPriority>
 </LanguageData>
