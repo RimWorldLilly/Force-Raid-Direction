@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TSA_ForceRaidDirection_SettingsCategory>Force Raid Direction</TSA_ForceRaidDirection_SettingsCategory>
+  <TSA_ForceRaidDirection_SettingsNotInitialized>Settings not initialized.</TSA_ForceRaidDirection_SettingsNotInitialized>
+  <TSA_ForceRaidDirection_FactionRulesConfigureHint>Configure per-faction rules in a dedicated window:</TSA_ForceRaidDirection_FactionRulesConfigureHint>
+  <TSA_ForceRaidDirection_FactionRulesAvailableHint>Per-faction rules are available in-game.</TSA_ForceRaidDirection_FactionRulesAvailableHint>
+  <TSA_ForceRaidDirection_OpenAdvancedRules>Open Advanced Rules…</TSA_ForceRaidDirection_OpenAdvancedRules>
+  <TSA_ForceRaidDirection_OpenSaveForFactionRules>Open a save (in-game) to edit per-faction rules.</TSA_ForceRaidDirection_OpenSaveForFactionRules>
+  <TSA_ForceRaidDirection_RestoreDefaults>Restore defaults</TSA_ForceRaidDirection_RestoreDefaults>
+  <TSA_ForceRaidDirection_DefaultWeightsHeader>Default direction weights (used if no enabled per-faction rule applies):</TSA_ForceRaidDirection_DefaultWeightsHeader>
+  <TSA_ForceRaidDirection_DirectionTop>↑ Top</TSA_ForceRaidDirection_DirectionTop>
+  <TSA_ForceRaidDirection_DirectionBottom>↓ Bottom</TSA_ForceRaidDirection_DirectionBottom>
+  <TSA_ForceRaidDirection_DirectionRight>→ Right</TSA_ForceRaidDirection_DirectionRight>
+  <TSA_ForceRaidDirection_DirectionLeft>← Left</TSA_ForceRaidDirection_DirectionLeft>
+  <TSA_ForceRaidDirection_DirectionRightTop>↗ Right-Top</TSA_ForceRaidDirection_DirectionRightTop>
+  <TSA_ForceRaidDirection_DirectionLeftTop>↖ Left-Top</TSA_ForceRaidDirection_DirectionLeftTop>
+  <TSA_ForceRaidDirection_DirectionRightBottom>↘ Right-Bottom</TSA_ForceRaidDirection_DirectionRightBottom>
+  <TSA_ForceRaidDirection_DirectionLeftBottom>↙ Left-Bottom</TSA_ForceRaidDirection_DirectionLeftBottom>
+  <TSA_ForceRaidDirection_TooltipWeightTop>Default weight for TOP edge before feasibility filters.</TSA_ForceRaidDirection_TooltipWeightTop>
+  <TSA_ForceRaidDirection_TooltipWeightBottom>Default weight for BOTTOM edge before feasibility filters.</TSA_ForceRaidDirection_TooltipWeightBottom>
+  <TSA_ForceRaidDirection_TooltipWeightRight>Default weight for RIGHT edge before feasibility filters.</TSA_ForceRaidDirection_TooltipWeightRight>
+  <TSA_ForceRaidDirection_TooltipWeightLeft>Default weight for LEFT edge before feasibility filters.</TSA_ForceRaidDirection_TooltipWeightLeft>
+  <TSA_ForceRaidDirection_TooltipWeightCorner>Default weight for the selected corner band or corner segment.</TSA_ForceRaidDirection_TooltipWeightCorner>
+  <TSA_ForceRaidDirection_ZeroWeightsWarning>At least one direction must have a Weight &gt; 0.</TSA_ForceRaidDirection_ZeroWeightsWarning>
+  <TSA_ForceRaidDirection_DistributeEqually8>Distribute equally (8-dir)</TSA_ForceRaidDirection_DistributeEqually8>
+  <TSA_ForceRaidDirection_CenterSpanTooltip>Percentage assigned to the center portions of the four edges. The remaining percentage is divided equally between the two corner portions.\nExample: 50% means the middle half of each edge is assigned to its cardinal direction, while each corner receives 25%.</TSA_ForceRaidDirection_CenterSpanTooltip>
+  <TSA_ForceRaidDirection_CenterSpanLabel>Center span:</TSA_ForceRaidDirection_CenterSpanLabel>
+  <TSA_ForceRaidDirection_CenterSpanSuffix>(corners take the rest equally)</TSA_ForceRaidDirection_CenterSpanSuffix>
+  <TSA_ForceRaidDirection_BandWidthTooltip>How far inward from the chosen side or corner raids may spawn.\n2 = close to the map edge; 24 = farther inward.\nDefault: 8 tiles. Range: 2–24.</TSA_ForceRaidDirection_BandWidthTooltip>
+  <TSA_ForceRaidDirection_BandWidthLabel>Band width (tiles):</TSA_ForceRaidDirection_BandWidthLabel>
+  <TSA_ForceRaidDirection_ToggleCenterDrop>Convert center-drop raids to edge/corner drop pods</TSA_ForceRaidDirection_ToggleCenterDrop>
+  <TSA_ForceRaidDirection_TooltipCenterDrop>Pods that would normally land in the center are instead sent to a selected edge or corner based on the direction weights.</TSA_ForceRaidDirection_TooltipCenterDrop>
+  <TSA_ForceRaidDirection_ToggleMultiSide>Convert multi-side arrivals to a single direction</TSA_ForceRaidDirection_ToggleMultiSide>
+  <TSA_ForceRaidDirection_TooltipMultiSide>If the game selects multiple entry sides, combine the raid into one direction chosen using your weights.</TSA_ForceRaidDirection_TooltipMultiSide>
+  <TSA_ForceRaidDirection_ToggleStageAttack>Convert “Stage, then attack” raids to “Attack immediately”</TSA_ForceRaidDirection_ToggleStageAttack>
+  <TSA_ForceRaidDirection_TooltipStageAttack>When enabled, StageThenAttack raids use ImmediateAttack (or Smart when the faction supports avoid-grid AI). Unset strategies are left to vanilla.</TSA_ForceRaidDirection_TooltipStageAttack>
+  <TSA_ForceRaidDirection_ToggleManhunter>Apply to Manhunter packs</TSA_ForceRaidDirection_ToggleManhunter>
+  <TSA_ForceRaidDirection_TooltipManhunter>When enabled, manhunter pack incidents use the same forced entry direction logic.</TSA_ForceRaidDirection_TooltipManhunter>
+  <TSA_ForceRaidDirection_ToggleDebugLogging>Enable debug logging</TSA_ForceRaidDirection_ToggleDebugLogging>
+  <TSA_ForceRaidDirection_TooltipDebugLogging>Logs arrival method and strategy, band feasibility, normalized weights, the chosen direction, and spawn center.</TSA_ForceRaidDirection_TooltipDebugLogging>
+  <TSA_ForceRaidDirection_AdvancedRulesTitle>Advanced Faction Rules</TSA_ForceRaidDirection_AdvancedRulesTitle>
+  <TSA_ForceRaidDirection_StatusEnabled>Enabled</TSA_ForceRaidDirection_StatusEnabled>
+  <TSA_ForceRaidDirection_StatusDisabled>Disabled</TSA_ForceRaidDirection_StatusDisabled>
+  <TSA_ForceRaidDirection_FromVillageButton>From village (8-dir)</TSA_ForceRaidDirection_FromVillageButton>
+  <TSA_ForceRaidDirection_FromVillageTooltip>Derives weights from the direction to the nearest settlement (8 directions, soft distribution).</TSA_ForceRaidDirection_FromVillageTooltip>
+  <TSA_ForceRaidDirection_DistributeEquallyButton>Distribute equally</TSA_ForceRaidDirection_DistributeEquallyButton>
+  <TSA_ForceRaidDirection_DistributeEquallyTooltip>Sets all 8 directional weights to the same value (50).</TSA_ForceRaidDirection_DistributeEquallyTooltip>
+  <TSA_ForceRaidDirection_DisableAllButton>Disable all</TSA_ForceRaidDirection_DisableAllButton>
+  <TSA_ForceRaidDirection_EnableAllButton>Enable all</TSA_ForceRaidDirection_EnableAllButton>
+  <TSA_ForceRaidDirection_ConfirmDisableAll>Disable all faction rules?\n\nAre you sure?</TSA_ForceRaidDirection_ConfirmDisableAll>
+  <TSA_ForceRaidDirection_ConfirmEnableAll>Enable all faction rules?\n\nAre you sure?</TSA_ForceRaidDirection_ConfirmEnableAll>
+  <TSA_ForceRaidDirection_FromVillageAllButton>From village for all (8-dir)</TSA_ForceRaidDirection_FromVillageAllButton>
+  <TSA_ForceRaidDirection_ConfirmFromVillageAll>Derive 8-directional weights from the nearest settlement for all factions?\n\nAre you sure?</TSA_ForceRaidDirection_ConfirmFromVillageAll>
+  <TSA_ForceRaidDirection_FromVillageAllTooltip>Derives 8-directional weights from the nearest settlement for each faction.</TSA_ForceRaidDirection_FromVillageAllTooltip>
+  <TSA_ForceRaidDirection_CloseButton>Close</TSA_ForceRaidDirection_CloseButton>
+  <TSA_ForceRaidDirection_HeaderFaction>Faction</TSA_ForceRaidDirection_HeaderFaction>
+  <TSA_ForceRaidDirection_HeaderEnabled>Enabled?</TSA_ForceRaidDirection_HeaderEnabled>
+  <TSA_ForceRaidDirection_HeaderFromVillage>From village</TSA_ForceRaidDirection_HeaderFromVillage>
+  <TSA_ForceRaidDirection_HeaderDistributeEqually>Distribute equally</TSA_ForceRaidDirection_HeaderDistributeEqually>
+  <TSA_ForceRaidDirection_NoCurrentMap>No current map found.</TSA_ForceRaidDirection_NoCurrentMap>
+</LanguageData>
